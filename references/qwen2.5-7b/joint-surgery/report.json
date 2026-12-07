@@ -1,0 +1,90 @@
+{
+  "model": "/root/ripper-runs/qwen25-7b-0047490624d8/models/Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+  "revision": "d149729398750b98c0af14eb82c78cfe92750796",
+  "local_checkpoint_sha256": "b23081376bca1ce3aa66b745ad903bd085ed12a687f3491eda312bf02df1c791",
+  "joint_checkpoint_dir": "/root/ripper-runs/qwen25-7b-0047490624d8/results/joint/joint_checkpoint",
+  "joint_checkpoint_sha256": "1a5227ab155488f4f3bf4abf8ef8026396f21bd78e0fb5d1995ff1c39635902e",
+  "reload_verified": true,
+  "ffn_count_per_layer": 1920,
+  "calibration": "mbpp-train",
+  "calibration_corpus": {
+    "schema_version": 1,
+    "source": "google-research-datasets/mbpp",
+    "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "config": "full",
+    "split": "train",
+    "source_sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+    "count": 128,
+    "directory": "/root/ripper-runs/qwen25-7b-0047490624d8/src/data/calibration/mbpp-train",
+    "pairs_sha256": "745689492eb0daafd1ceaa488d69933e72dc67405f5dfddaea4a315f18e5b4fb",
+    "manifest_sha256": "efd70e6036ead3bb43a006d2da93b1ff4f3bbe040b30b117f3fbe85e7a14630b",
+    "span": "compute",
+    "criterion": "python_compute",
+    "tokenizer_stage": "vocab_only",
+    "token_counts": {
+      "full": 10228,
+      "read": 2149,
+      "compute": 8079
+    },
+    "measured_tokens": 8079
+  },
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "ppl_mode": "wikimedia/wikipedia (20231101.ru and 20231101.en, train split, starting at row 500)",
+  "stages": {
+    "baseline": {
+      "vocab_size": 152064,
+      "intermediate_size": 18944,
+      "unique_parameters": 7615616512,
+      "tied_embeddings": false,
+      "disk_mb": 14525.67,
+      "weights_vram_mb": 14525.64,
+      "peak_vram_mb": 14688.19,
+      "prefill_tok_s": 4626.9,
+      "decode_tok_s_b1": 43.5,
+      "decode_tok_s_b8": 338.8,
+      "ru_ppl_tokens": 19929,
+      "en_ppl_tokens": 19929,
+      "ru_ppl": 4.4166,
+      "en_ppl": 8.2185
+    },
+    "vocab_only": {
+      "vocab_size": 98944,
+      "intermediate_size": 18944,
+      "unique_parameters": 7234852352,
+      "tied_embeddings": false,
+      "disk_mb": 13799.42,
+      "weights_vram_mb": 13799.39,
+      "peak_vram_mb": 13951.27,
+      "prefill_tok_s": 4683.9,
+      "decode_tok_s_b1": 44.6,
+      "decode_tok_s_b8": 345.4,
+      "ru_ppl_tokens": 19929,
+      "en_ppl_tokens": 19929,
+      "ru_ppl": 4.5573,
+      "en_ppl": 8.3669
+    },
+    "joint_vocab_mlp": {
+      "vocab_size": 98944,
+      "intermediate_size": 17024,
+      "unique_parameters": 6656824832,
+      "tied_embeddings": false,
+      "disk_mb": 12696.92,
+      "weights_vram_mb": 12696.89,
+      "peak_vram_mb": 12807.21,
+      "prefill_tok_s": 4953.0,
+      "decode_tok_s_b1": 44.6,
+      "decode_tok_s_b8": 342.2,
+      "ru_ppl_tokens": 19929,
+      "en_ppl_tokens": 19929,
+      "ru_ppl": 6.3222,
+      "en_ppl": 11.5853
+    }
+  },
+  "sanity_generation": {
+    "prompt": "Болга́рский алфави́т — кириллический алфавит болгарского языка. Включает 30 букв — по сравнению с русским, в нём отсутствуют бук",
+    "output": "Болга́рский алфави́т — кириллический алфавит болгарского языка. Включает 30 букв — по сравнению с русским, в нём отсутствуют буквы Й, Й, Й, Й, Й, Й, Й, Й, Й, Й, Й, Й, Й, Й, Й, Й"
+  },
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6"
+}

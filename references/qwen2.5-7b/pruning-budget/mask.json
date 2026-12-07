@@ -1,0 +1,36 @@
+{
+  "model": "Qwen/Qwen2.5-7B",
+  "revision": "d149729398750b98c0af14eb82c78cfe92750796",
+  "parent_checkpoint_sha256": "b23081376bca1ce3aa66b745ad903bd085ed12a687f3491eda312bf02df1c791",
+  "layers": 28,
+  "source_ffn_width": 18944,
+  "removed_per_layer": 3840,
+  "compact_ffn_width": 15104,
+  "order": "ascending score, then ascending original channel ID",
+  "checksum_format": "Little-endian uint32 removal IDs in layer order, sorted by original ID in each layer",
+  "variants": {
+    "compute": {
+      "sorted_removals_sha256": "fc5a328345333ceff39882c6d0102bbb3b447cfd5077f981128495c42799983a",
+      "historical_1920_removals_retained_in_3840": 53760,
+      "score": "solution-token activation RMS times original down_proj column norm",
+      "source_score_file": "compute-impact.npy",
+      "source_score_sha256": "99c0af8f8f0511197afe995b7dab654d0b2c95c51a4a8d8caf22ba139351213d",
+      "source_score_device": "NVIDIA GeForce RTX 3070",
+      "source_score_torch": "2.15.0+cu132",
+      "source_score_transformers": "4.57.6",
+      "calibration_input_pairs_sha256": "745689492eb0daafd1ceaa488d69933e72dc67405f5dfddaea4a315f18e5b4fb",
+      "calibration_token_counts": {
+        "full": 10228,
+        "read": 2149,
+        "compute": 8079
+      },
+      "local_1920_vs_historical_1920_replacements": 155,
+      "local_1920_removals_retained_in_3840": 53760
+    },
+    "norm": {
+      "sorted_removals_sha256": "fce0f12996ac0163e54a42ac4e128fc86705e98e5bec5a62fd54fc7a456492eb",
+      "historical_1920_removals_retained_in_3840": 53760,
+      "score": "original BF16 down_proj column L2 norm accumulated on CPU in FP32"
+    }
+  }
+}

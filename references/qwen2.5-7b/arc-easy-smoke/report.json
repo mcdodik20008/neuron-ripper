@@ -1,0 +1,58 @@
+{
+  "suite": "qwen25-7b",
+  "preset": "custom",
+  "tasks": [
+    "arc_easy"
+  ],
+  "task_versions": {
+    "arc_easy": 1.0
+  },
+  "limit": 3,
+  "num_fewshot": null,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "git_commit": null,
+  "lm_eval": "0.4.13",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6",
+  "models": [
+    {
+      "label": "baseline_7b",
+      "source": "/root/ripper-runs/qwen25-7b-0047490624d8/models/Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+      "checkpoint_sha256": "b23081376bca1ce3aa66b745ad903bd085ed12a687f3491eda312bf02df1c791",
+      "unique_parameters": 7615616512,
+      "vocab_size": 152064,
+      "intermediate_size": 18944,
+      "eval": {
+        "lm_eval_version": "0.4.13",
+        "tasks": [
+          "arc_easy"
+        ],
+        "task_versions": {
+          "arc_easy": 1.0
+        },
+        "limit": 3,
+        "num_fewshot": null,
+        "mean_score": 0.6666666666666666,
+        "scores": {
+          "arc_easy": {
+            "metric": "acc_norm",
+            "value": 0.6666666666666666,
+            "stderr": 0.33333333333333337
+          }
+        },
+        "raw_results": {
+          "arc_easy": {
+            "name": "arc_easy",
+            "alias": "arc_easy",
+            "sample_len": 3,
+            "acc,none": 0.6666666666666666,
+            "acc_stderr,none": 0.33333333333333337,
+            "acc_norm,none": 0.6666666666666666,
+            "acc_norm_stderr,none": 0.33333333333333337
+          }
+        }
+      }
+    }
+  ]
+}

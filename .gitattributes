@@ -1,0 +1,7 @@
+# Published reports are identified by the SHA-256 of their original bytes.
+references/**/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+data/calibration/mbpp-train/*.json text eol=lf
+data/calibration/mbpp-train/*.jsonl text eol=lf
+neuron_ripper/datasets/mbpp/worker.py text eol=lf
+neuron_ripper/experiments/code_benchmarks/*/worker.py text eol=lf
+labs/aiops/*.sh text eol=lf

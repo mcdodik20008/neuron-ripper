@@ -1,0 +1,27 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B",
+  "hf_revision": "d149729398750b98c0af14eb82c78cfe92750796",
+  "project_commit": "0047490624d8",
+  "checkpoints": {
+    "qwen25_7b_base": {
+      "path": "/root/ripper-runs/qwen25-7b-0047490624d8/models/Qwen2.5-7B/snapshots/d149729398750b98c0af14eb82c78cfe92750796",
+      "sha256": "b23081376bca1ce3aa66b745ad903bd085ed12a687f3491eda312bf02df1c791"
+    },
+    "qwen25_7b_mbpp1920": {
+      "path": "/root/ripper-runs/qwen25-7b-0047490624d8/results/joint/joint_checkpoint",
+      "sha256": "1a5227ab155488f4f3bf4abf8ef8026396f21bd78e0fb5d1995ff1c39635902e"
+    }
+  },
+  "tasks": [
+    "humaneval_plus",
+    "mbpp_plus",
+    "cruxeval_o",
+    "humaneval_xl_en",
+    "humaneval_xl_ru"
+  ],
+  "generation": "greedy; one attempt; repository task stop strings and token limits",
+  "batch_schedule": "repository per-task default, with OOM backoff",
+  "scoring": "Completed locally in isolated Linux Docker containers. See report.json for pass@1.",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6"
+}

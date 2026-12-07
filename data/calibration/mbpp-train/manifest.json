@@ -1,0 +1,2827 @@
+{
+  "attribution": "Mostly Basic Python Problems (MBPP), Google Research, Austin et al., Program Synthesis with Large Language Models (2021).",
+  "audit": {
+    "counts": {
+      "duplicate_train": 6,
+      "eligible": 216,
+      "evaluation_overlap": 152,
+      "input": 374,
+      "reference_checked": 222,
+      "reference_passed": 222
+    },
+    "eval_sources": {
+      "cruxeval_o": {
+        "filename": "cruxeval_official.jsonl",
+        "rows": 800,
+        "sha256": "8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96"
+      },
+      "humaneval_plus": {
+        "filename": "HumanEvalPlus-v0.1.10.jsonl.gz",
+        "rows": 164,
+        "sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101"
+      },
+      "humaneval_xl_en": {
+        "filename": "humaneval_xl_en_tasks.jsonl",
+        "rows": 80,
+        "sha256": "2dd30a506019dc197fee7b94c367c469f46b95906c0842836a16f1f9acf4eeaa"
+      },
+      "humaneval_xl_ru": {
+        "filename": "humaneval_xl_ru_tasks.jsonl",
+        "rows": 80,
+        "sha256": "e754236c0b7f1c095c3db708928051ce32a38609711a74c75cae9c881ee6d4f0"
+      },
+      "mbpp_plus": {
+        "filename": "MbppPlus-v0.2.0.jsonl.gz",
+        "rows": 378,
+        "sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"
+      }
+    },
+    "evaluation_overlap_by_rule_nonexclusive": {
+      "description": 56,
+      "mbpp_plus_id": 108,
+      "near_description": 21,
+      "published_assertions": 97,
+      "reference_ast": 30,
+      "renamed_reference_ast": 43,
+      "reviewed_task": 22
+    },
+    "exclusions": [
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/602"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/602"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/395"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/602"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 602
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/603"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/603"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/603"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/603"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 603
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/604"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/604"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/604"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/604"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 604
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/605"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/605"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/605"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 605
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/606"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/606"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/606"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 606
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/607"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/607"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 607
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/608"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/608"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/608"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/608"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/608",
+            "mbpp_plus/Mbpp/67"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 608
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/610"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/610"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/610"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 610
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/611"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 611
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/612"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/612"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/612"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/612"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 612
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/614"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/614"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/614"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 614
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/615"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/615"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/615"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/615"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 615
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/616"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/616"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/616"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/616"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 616
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/618"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/618"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/618"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/618"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 618
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/619"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/619"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 619
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/620"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 620
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/622"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/622"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/622"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/622"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/622"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 622
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/623"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/623"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/623"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/623"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 623
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/624"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/624"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/624"
+          ],
+          "renamed_reference_ast": [
+            "cruxeval_o/sample_597",
+            "mbpp_plus/Mbpp/624"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 624
+      },
+      {
+        "matches": {
+          "published_assertions": [
+            "mbpp_plus/Mbpp/591"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 625
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/626"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/626"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 626
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/628"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/628"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 628
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/629"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/629"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 629
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/630"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/630"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/630"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/630"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/630"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 630
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/631"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/631"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 631
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/632"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/632"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/632"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 632
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/633"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/633"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/633"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/633"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 633
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/770"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 634
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/635"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/635"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 635
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/637"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/637"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/637"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 637
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/638"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/638"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/638"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 638
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/639"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/639"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/639"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/639"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/639"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 639
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/641"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/641"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/641"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/641"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/641"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 641
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/643"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 643
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/644"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/644"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/644"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/644"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/644"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 644
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "mbpp_plus/Mbpp/170"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Sum the list elements in an interval given by its two indices.",
+        "task_id": 649
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/577"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 657
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/130"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 658
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "cruxeval_o/sample_45",
+            "cruxeval_o/sample_285"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Count occurrences of one character in a string.",
+        "task_id": 666
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "cruxeval_o/sample_563"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Count occurrences of characters supplied by the second argument; repeated characters there can change the result.",
+        "task_id": 667
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/439"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 673
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "cruxeval_o/sample_680",
+            "cruxeval_o/sample_794"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Keep the alphanumeric characters from a string in their original order; regular-expression and character predicates differ.",
+        "task_id": 676
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "mbpp_plus/Mbpp/451",
+            "mbpp_plus/Mbpp/800"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Remove all ASCII spaces using the same string replacement.",
+        "task_id": 678
+      },
+      {
+        "matches": {
+          "renamed_reference_ast": [
+            "train/670"
+          ]
+        },
+        "reason": "duplicate_train",
+        "task_id": 680
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "mbpp_plus/Mbpp/88",
+            "cruxeval_o/sample_308"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Build the element frequency dictionary; train returns its string representation.",
+        "task_id": 686
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "humaneval_plus/HumanEval/13",
+            "humaneval_xl_en/python/4",
+            "humaneval_xl_ru/python/4"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Greatest common divisor of two integers, with a recursion constraint in train.",
+        "task_id": 687
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "cruxeval_o/sample_120"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Group the first members of pairs by their second members into lists; CRUX takes the pairs from a dictionary.",
+        "task_id": 691
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "cruxeval_o/sample_186",
+            "cruxeval_o/sample_206"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Collapse consecutive spaces into one; CRUX also strips leading and trailing whitespace and normalizes other whitespace.",
+        "task_id": 693
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "cruxeval_o/sample_551"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Sort the unique elements collected from all lists in the dictionary values.",
+        "task_id": 694
+      },
+      {
+        "matches": {
+          "published_assertions": [
+            "mbpp_plus/Mbpp/17"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 716
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/720"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/720"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 720
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/721"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 721
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/722"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/722"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 722
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/723"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/723"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/723"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/723"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 723
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/724"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/724"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/724"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/724"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 724
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/725"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/725"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/725"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/563",
+            "mbpp_plus/Mbpp/725"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 725
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/726"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/726"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 726
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "cruxeval_o/sample_680",
+            "cruxeval_o/sample_794"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Keep the alphanumeric characters from a string in their original order; regular-expression and character predicates differ.",
+        "task_id": 727
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/728"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/728"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 728
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/730"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/730"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/730"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/730"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 730
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/731"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/731"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 731
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/732"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/732"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/732"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/732"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/732"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 732
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/733"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/733"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/733"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/733"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/733"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 733
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/734"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 734
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/735"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/735"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/735"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 735
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/736"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/736"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/786"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/736",
+            "mbpp_plus/Mbpp/786"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 736
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/737"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/737"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 737
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/739"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/739"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/739"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/739"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/739"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 739
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/740"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/740"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/740"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 740
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/741"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/741"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/741"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 741
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/742"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/742"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 742
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/743"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/743"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 743
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/744"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/744"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/744"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 744
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/745"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/745"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/745"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/745"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 745
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/748"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/748"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/748"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/748"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 748
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/749"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/749"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/749"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 749
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/750"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/750"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/750"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 750
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/751"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/751"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/751"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 751
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/752"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/752"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/752"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/752"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 752
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/753"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/753"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/753"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/753"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 753
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/754"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/754"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 754
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/755"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/755"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/755"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 755
+      },
+      {
+        "matches": {
+          "published_assertions": [
+            "train/719"
+          ]
+        },
+        "reason": "duplicate_train",
+        "task_id": 756
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/757"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/757"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 757
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/758"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/758"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 758
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/759"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/759"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 759
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/760"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 760
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/762"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/455"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/762"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 762
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/763"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/763"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/145"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/763"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/763"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 763
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/764"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/764"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 764
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/765"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/765"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/765"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/765"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 765
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/766"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/766"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 766
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/767"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 767
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/769"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/769"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/769"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 769
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/770"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/770"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/770"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/770"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 770
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/771"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/771"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/771"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 771
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/772"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/772"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/772"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 772
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/773"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/773"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 773
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/775"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/775"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/775"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/790"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 775
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/777"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/777"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 777
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/778"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/778"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/778"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/778"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 778
+      },
+      {
+        "matches": {
+          "published_assertions": [
+            "mbpp_plus/Mbpp/758"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 779
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/780"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/780"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/780"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 780
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/781"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 781
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/782"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/782"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/782"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 782
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/784"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/784"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/784"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/784"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/784"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 784
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/785"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/785"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/785"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 785
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/786"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/786"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/736"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/736",
+            "mbpp_plus/Mbpp/786"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 786
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/787"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/787"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 787
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/788"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/788"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/788"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 788
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/790"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/790"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/790"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/790"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/790"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 790
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/791"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/791"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 791
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/792"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/792"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/792"
+          ],
+          "renamed_reference_ast": [
+            "humaneval_plus/HumanEval/23",
+            "mbpp_plus/Mbpp/242"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 792
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/793"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/793"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 793
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/794"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/794"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 794
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/796"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/796"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/796"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 796
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/797"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/797"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/797"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/797"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 797
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/798"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/798"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/798"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 798
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/799"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/799"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 799
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/800"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/800"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/800"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 800
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/801"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/801"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/801"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 801
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/803"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/803"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 803
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/804"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 804
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/805"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/805"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/805"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/805"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/805"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 805
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/806"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/806"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/806"
+          ],
+          "reference_ast": [
+            "mbpp_plus/Mbpp/806"
+          ],
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/806"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 806
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/807"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/807"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/807"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 807
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/808"
+          ],
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/808"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/808"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 808
+      },
+      {
+        "matches": {
+          "mbpp_plus_id": [
+            "mbpp_plus/Mbpp/809"
+          ],
+          "near_description": [
+            "mbpp_plus/Mbpp/809"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/809"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 809
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "humaneval_plus/HumanEval/23"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Return the length of a string.",
+        "task_id": 813
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/455"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/600"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 820
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "cruxeval_o/sample_461",
+            "cruxeval_o/sample_604"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Check whether text starts with a supplied string; train reports three text outcomes while CRUX returns a Boolean.",
+        "task_id": 823
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "mbpp_plus/Mbpp/559"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Both track the maximum contiguous subarray sum using Kadane's algorithm on shared test input; train reports a length.",
+        "task_id": 836
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/420"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 837
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "mbpp_plus/Mbpp/296"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Count inversions in an array.",
+        "task_id": 841
+      },
+      {
+        "matches": {
+          "published_assertions": [
+            "humaneval_plus/HumanEval/138"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 855
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/455"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 866
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "humaneval_plus/HumanEval/55"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Compute the n-th Fibonacci number on shared inputs n >= 1.",
+        "task_id": 873
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "mbpp_plus/Mbpp/794"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Both match a string with the same end-anchored a-to-b regular expression; the return formats differ.",
+        "task_id": 879
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/784"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 881
+      },
+      {
+        "matches": {
+          "near_description": [
+            "train/817"
+          ]
+        },
+        "reason": "duplicate_train",
+        "task_id": 883
+      },
+      {
+        "matches": {
+          "published_assertions": [
+            "humaneval_plus/HumanEval/31",
+            "humaneval_xl_en/python/9",
+            "humaneval_xl_ru/python/9",
+            "mbpp_plus/Mbpp/455"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 887
+      },
+      {
+        "matches": {
+          "renamed_reference_ast": [
+            "mbpp_plus/Mbpp/272",
+            "mbpp_plus/Mbpp/424"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 893
+      },
+      {
+        "matches": {
+          "published_assertions": [
+            "humaneval_plus/HumanEval/63",
+            "humaneval_xl_en/python/26",
+            "humaneval_xl_ru/python/26"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 903
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "humaneval_plus/HumanEval/40"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Find three elements with a specified sum; HumanEval uses a zero target and returns a Boolean instead of a witness.",
+        "task_id": 916
+      },
+      {
+        "matches": {
+          "renamed_reference_ast": [
+            "train/645"
+          ]
+        },
+        "reason": "duplicate_train",
+        "task_id": 919
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/415"
+          ],
+          "published_assertions": [
+            "mbpp_plus/Mbpp/415"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 922
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "mbpp_plus/Mbpp/309"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Maximum of two numbers.",
+        "task_id": 924
+      },
+      {
+        "matches": {
+          "description": [
+            "mbpp_plus/Mbpp/427"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 928
+      },
+      {
+        "matches": {
+          "near_description": [
+            "train/719"
+          ],
+          "reference_ast": [
+            "train/719"
+          ],
+          "renamed_reference_ast": [
+            "train/719"
+          ]
+        },
+        "reason": "duplicate_train",
+        "task_id": 930
+      },
+      {
+        "matches": {
+          "renamed_reference_ast": [
+            "cruxeval_o/sample_688"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 932
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "mbpp_plus/Mbpp/635",
+            "cruxeval_o/sample_504"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Heap sort in both MBPP references; CRUX also sorts the list in place and returns it.",
+        "task_id": 940
+      },
+      {
+        "matches": {
+          "published_assertions": [
+            "humaneval_plus/HumanEval/138"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 955
+      },
+      {
+        "matches": {
+          "renamed_reference_ast": [
+            "train/647"
+          ]
+        },
+        "reason": "duplicate_train",
+        "task_id": 956
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "humaneval_plus/HumanEval/156"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Convert an integer to Roman numerals; accepted range and letter case differ.",
+        "task_id": 958
+      },
+      {
+        "matches": {
+          "renamed_reference_ast": [
+            "humaneval_xl_en/python/21",
+            "humaneval_xl_ru/python/21"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 960
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/797"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 962
+      },
+      {
+        "matches": {
+          "near_description": [
+            "mbpp_plus/Mbpp/79"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "task_id": 964
+      },
+      {
+        "matches": {
+          "reviewed_task": [
+            "mbpp_plus/Mbpp/404"
+          ]
+        },
+        "reason": "evaluation_overlap",
+        "review_reason": "Minimum of two numbers.",
+        "task_id": 970
+      }
+    ],
+    "reference_environment": {
+      "image": "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "method": "Each reference executed in a fresh Python process, followed by fixture setup, test_list and challenge_test_list in published order.",
+      "timeout_seconds": 8,
+      "worker_lf_sha256": "d0640efa39e71aeba12ed892b0ebebb567255b12d8dd0d939175fd67036a358e"
+    },
+    "rules": {
+      "description": "Exact normalized description, docstring or leading comment; examples and boilerplate removed.",
+      "duplicate_train": "Same content tests applied to earlier accepted train candidates in ascending task ID order.",
+      "mbpp_plus_id": "Exact original MBPP task ID in the pinned MBPP+ evaluation.",
+      "near_description": "At least 8 words on each side, token-set Jaccard >= 0.8 and word-sequence similarity >= 0.90.",
+      "published_assertions": "At least two identical normalized input/output assertions, covering at least two thirds of the candidate's distinct assertions.",
+      "reference_ast": "Same top-level function AST after removing docstrings, annotations and source locations.",
+      "renamed_reference_ast": "Same function after additionally renaming its declared variables/parameters and function name.",
+      "reviewed_task": "Manually confirmed overlap of the concrete problem, with the matched evaluation IDs and reason recorded per row."
+    }
+  },
+  "config": "full",
+  "count": 128,
+  "license": "CC-BY-4.0",
+  "pairs_sha256": "745689492eb0daafd1ceaa488d69933e72dc67405f5dfddaea4a315f18e5b4fb",
+  "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "schema_version": 1,
+  "selected_ids": [
+    "Mbpp/601",
+    "Mbpp/613",
+    "Mbpp/617",
+    "Mbpp/621",
+    "Mbpp/627",
+    "Mbpp/636",
+    "Mbpp/645",
+    "Mbpp/648",
+    "Mbpp/650",
+    "Mbpp/651",
+    "Mbpp/652",
+    "Mbpp/653",
+    "Mbpp/654",
+    "Mbpp/655",
+    "Mbpp/659",
+    "Mbpp/660",
+    "Mbpp/661",
+    "Mbpp/664",
+    "Mbpp/665",
+    "Mbpp/668",
+    "Mbpp/671",
+    "Mbpp/674",
+    "Mbpp/675",
+    "Mbpp/682",
+    "Mbpp/683",
+    "Mbpp/684",
+    "Mbpp/685",
+    "Mbpp/688",
+    "Mbpp/689",
+    "Mbpp/692",
+    "Mbpp/695",
+    "Mbpp/697",
+    "Mbpp/698",
+    "Mbpp/699",
+    "Mbpp/700",
+    "Mbpp/703",
+    "Mbpp/704",
+    "Mbpp/707",
+    "Mbpp/708",
+    "Mbpp/710",
+    "Mbpp/712",
+    "Mbpp/714",
+    "Mbpp/729",
+    "Mbpp/738",
+    "Mbpp/746",
+    "Mbpp/747",
+    "Mbpp/774",
+    "Mbpp/789",
+    "Mbpp/795",
+    "Mbpp/810",
+    "Mbpp/814",
+    "Mbpp/817",
+    "Mbpp/821",
+    "Mbpp/824",
+    "Mbpp/825",
+    "Mbpp/826",
+    "Mbpp/827",
+    "Mbpp/828",
+    "Mbpp/829",
+    "Mbpp/831",
+    "Mbpp/832",
+    "Mbpp/833",
+    "Mbpp/834",
+    "Mbpp/838",
+    "Mbpp/839",
+    "Mbpp/840",
+    "Mbpp/842",
+    "Mbpp/843",
+    "Mbpp/844",
+    "Mbpp/846",
+    "Mbpp/848",
+    "Mbpp/849",
+    "Mbpp/853",
+    "Mbpp/854",
+    "Mbpp/857",
+    "Mbpp/859",
+    "Mbpp/860",
+    "Mbpp/861",
+    "Mbpp/862",
+    "Mbpp/864",
+    "Mbpp/865",
+    "Mbpp/869",
+    "Mbpp/870",
+    "Mbpp/871",
+    "Mbpp/877",
+    "Mbpp/882",
+    "Mbpp/884",
+    "Mbpp/898",
+    "Mbpp/900",
+    "Mbpp/901",
+    "Mbpp/902",
+    "Mbpp/904",
+    "Mbpp/910",
+    "Mbpp/911",
+    "Mbpp/912",
+    "Mbpp/915",
+    "Mbpp/917",
+    "Mbpp/918",
+    "Mbpp/920",
+    "Mbpp/923",
+    "Mbpp/925",
+    "Mbpp/926",
+    "Mbpp/927",
+    "Mbpp/929",
+    "Mbpp/931",
+    "Mbpp/933",
+    "Mbpp/934",
+    "Mbpp/936",
+    "Mbpp/937",
+    "Mbpp/941",
+    "Mbpp/943",
+    "Mbpp/944",
+    "Mbpp/945",
+    "Mbpp/946",
+    "Mbpp/948",
+    "Mbpp/949",
+    "Mbpp/950",
+    "Mbpp/951",
+    "Mbpp/952",
+    "Mbpp/953",
+    "Mbpp/954",
+    "Mbpp/963",
+    "Mbpp/965",
+    "Mbpp/966",
+    "Mbpp/967",
+    "Mbpp/969",
+    "Mbpp/973",
+    "Mbpp/974"
+  ],
+  "selection": {
+    "eligible_by_family": {
+      "comprehension": 28,
+      "conditional": 32,
+      "library_call": 26,
+      "loop": 63,
+      "nested_loops": 19,
+      "recursion": 7,
+      "straight_line": 41
+    },
+    "exclusions": [
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 609
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 640
+      },
+      {
+        "family": "comprehension",
+        "reason": "diversity_quota",
+        "task_id": 642
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 646
+      },
+      {
+        "family": "library_call",
+        "reason": "one_line_deprioritized",
+        "task_id": 647
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 656
+      },
+      {
+        "family": "comprehension",
+        "reason": "diversity_quota",
+        "task_id": 662
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 663
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 669
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 670
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 672
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 677
+      },
+      {
+        "family": "straight_line",
+        "reason": "one_line_deprioritized",
+        "task_id": 679
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 681
+      },
+      {
+        "family": "comprehension",
+        "reason": "diversity_quota",
+        "task_id": 690
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 696
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 701
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 702
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 705
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 706
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 709
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 711
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 713
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 715
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 717
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 718
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 719
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 761
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 768
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 776
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 783
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 802
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 811
+      },
+      {
+        "family": "library_call",
+        "reason": "one_line_deprioritized",
+        "task_id": 812
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 815
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 816
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 818
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 819
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 822
+      },
+      {
+        "family": "library_call",
+        "reason": "diversity_quota",
+        "task_id": 830
+      },
+      {
+        "family": "straight_line",
+        "reason": "one_line_deprioritized",
+        "task_id": 835
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 845
+      },
+      {
+        "family": "straight_line",
+        "reason": "one_line_deprioritized",
+        "task_id": 847
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 850
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 851
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 852
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 856
+      },
+      {
+        "family": "straight_line",
+        "reason": "one_line_deprioritized",
+        "task_id": 858
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 863
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 867
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 868
+      },
+      {
+        "family": "straight_line",
+        "reason": "one_line_deprioritized",
+        "task_id": 872
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 874
+      },
+      {
+        "family": "comprehension",
+        "reason": "diversity_quota",
+        "task_id": 875
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 876
+      },
+      {
+        "family": "comprehension",
+        "reason": "diversity_quota",
+        "task_id": 878
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 880
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 885
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 886
+      },
+      {
+        "family": "comprehension",
+        "reason": "diversity_quota",
+        "task_id": 888
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 889
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 890
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 891
+      },
+      {
+        "family": "library_call",
+        "reason": "one_line_deprioritized",
+        "task_id": 892
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 894
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 895
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 896
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 897
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 899
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 905
+      },
+      {
+        "family": "library_call",
+        "reason": "one_line_deprioritized",
+        "task_id": 906
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 907
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 908
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 909
+      },
+      {
+        "family": "conditional",
+        "reason": "diversity_quota",
+        "task_id": 913
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 914
+      },
+      {
+        "family": "comprehension",
+        "reason": "diversity_quota",
+        "task_id": 921
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 935
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 938
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 939
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 942
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 947
+      },
+      {
+        "family": "library_call",
+        "reason": "one_line_deprioritized",
+        "task_id": 957
+      },
+      {
+        "family": "straight_line",
+        "reason": "one_line_deprioritized",
+        "task_id": 959
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 961
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 968
+      },
+      {
+        "family": "loop",
+        "reason": "diversity_quota",
+        "task_id": 971
+      },
+      {
+        "family": "straight_line",
+        "reason": "diversity_quota",
+        "task_id": 972
+      }
+    ],
+    "method": "Prefer functions with at least two distinct executable statement lines. Round-robin across AST families in lexical order, ranked within a family by SHA-256(seed:integer task ID). Serialize the selected examples in increasing task ID order.",
+    "seed": "neuron-ripper/google-mbpp-train/v1",
+    "selected_by_family": {
+      "comprehension": 21,
+      "conditional": 21,
+      "library_call": 20,
+      "loop": 20,
+      "nested_loops": 19,
+      "recursion": 7,
+      "straight_line": 20
+    },
+    "selected_one_line": 0
+  },
+  "source": "google-research-datasets/mbpp",
+  "source_sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae",
+  "source_task_id_range": [
+    601,
+    974
+  ],
+  "source_url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/train-00000-of-00001.parquet",
+  "split": "train",
+  "split_documentation": "https://github.com/google-research/google-research/blob/f46ca8374b4cddef97ca4208ad986049d74d296a/mbpp/README.md",
+  "transformation": "Prefix each nonblank, trimmed condition line with '# ' and end it with LF. Preserve the full published Python reference, normalizing CRLF/CR to LF. Published unit tests and their setup are used by the audit only."
+}

@@ -1,0 +1,404 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B",
+  "model_revision": "d149729398750b98c0af14eb82c78cfe92750796",
+  "generation_commit": "0047490624d8",
+  "metric": "pass@1",
+  "attempts_per_prompt": 1,
+  "decoding": "greedy",
+  "delta_pp": "pruned minus baseline",
+  "checkpoint_sha256": {
+    "qwen25_7b_base": "b23081376bca1ce3aa66b745ad903bd085ed12a687f3491eda312bf02df1c791",
+    "qwen25_7b_mbpp1920": "1a5227ab155488f4f3bf4abf8ef8026396f21bd78e0fb5d1995ff1c39635902e"
+  },
+  "evaluation": "Locally scored in network-isolated Linux Docker containers using the project workers.",
+  "benchmarks": {
+    "humaneval_plus": {
+      "name": "HumanEval+",
+      "total": 164,
+      "protocol": {
+        "prompt_sha256": "52393a98c30316d32577c2ca6b5b346bea2a9ba3e38aad566fedccaf1e5c0414",
+        "dataset_version": "v0.1.10",
+        "dataset_sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+        "evaluator_commit": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+        "docker_image_id": "sha256:b9dbc969694c89dd247be16387bc1a47050dc57f99c9307585faa476aa0dfd8b",
+        "dataset_md5": "fe585eb4df8c88d844eeb463ea4d0302",
+        "worker_sha256": "7b8f47ceb81f0718e373bddca37deddfec423aac8988cb22c7cd69fe9aaca94d"
+      },
+      "models": {
+        "qwen25_7b_base": {
+          "passed": 81,
+          "pass_at_1_pct": 49.390244,
+          "generation_sha256": "8ccce49d3ac81d10155ab66b3156e100afb79ff8016d0e60edbe359b2ca0cb3d",
+          "verdicts_sha256": "6855d2bbcd803d3cce4431cedeeaa5a858a56f975affb48f87a75a4761f8fc95",
+          "passed_base_tests": 96
+        },
+        "qwen25_7b_mbpp1920": {
+          "passed": 72,
+          "pass_at_1_pct": 43.902439,
+          "generation_sha256": "ef8dee2531d08c6504e16514d56e2aee761e65141f1759c62134d2425b0fa928",
+          "verdicts_sha256": "e89739b6274d5ae5bd7578141ec4f6f2a9f4b7830fcac22a7cb7e8456931122c",
+          "passed_base_tests": 85
+        }
+      },
+      "paired": {
+        "both_passed": 63,
+        "baseline_only": 18,
+        "pruned_only": 9,
+        "neither_passed": 74,
+        "delta_pp": -5.487805,
+        "baseline_only_task_ids": [
+          "HumanEval/6",
+          "HumanEval/9",
+          "HumanEval/13",
+          "HumanEval/20",
+          "HumanEval/46",
+          "HumanEval/50",
+          "HumanEval/69",
+          "HumanEval/75",
+          "HumanEval/78",
+          "HumanEval/88",
+          "HumanEval/89",
+          "HumanEval/94",
+          "HumanEval/107",
+          "HumanEval/135",
+          "HumanEval/142",
+          "HumanEval/148",
+          "HumanEval/153",
+          "HumanEval/159"
+        ],
+        "pruned_only_task_ids": [
+          "HumanEval/8",
+          "HumanEval/25",
+          "HumanEval/33",
+          "HumanEval/43",
+          "HumanEval/48",
+          "HumanEval/70",
+          "HumanEval/87",
+          "HumanEval/115",
+          "HumanEval/117"
+        ]
+      }
+    },
+    "mbpp_plus": {
+      "name": "MBPP+",
+      "total": 378,
+      "protocol": {
+        "prompt_sha256": "e6e30f7945c6e959749a06fd8d9b2e6052ea7d75198a27d26eb1ef645dc0e7e4",
+        "dataset_version": "v0.2.0",
+        "dataset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+        "evaluator_commit": "26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+        "docker_image_id": "sha256:b9dbc969694c89dd247be16387bc1a47050dc57f99c9307585faa476aa0dfd8b",
+        "dataset_md5": "ee43ecabebf20deef4bb776a405ac5b1",
+        "worker_sha256": "7b8f47ceb81f0718e373bddca37deddfec423aac8988cb22c7cd69fe9aaca94d"
+      },
+      "models": {
+        "qwen25_7b_base": {
+          "passed": 245,
+          "pass_at_1_pct": 64.814815,
+          "generation_sha256": "10dbd645cc2e9fc8e11b66f8272f6434b2f158716f82467acfeeac7de937948e",
+          "verdicts_sha256": "ebe48cc3afc71de5275830a83ff53d9178941411faf3fc71743378f4f60f15aa",
+          "passed_base_tests": 294
+        },
+        "qwen25_7b_mbpp1920": {
+          "passed": 214,
+          "pass_at_1_pct": 56.613757,
+          "generation_sha256": "1e10774ac01a0ef0471bdf00a6415347fcb74c107e7ceb3cff2fcda205f01b88",
+          "verdicts_sha256": "ab83295c810a6294d9c8770908c179c8d3041c592e707d4fd119aeccc36b7329",
+          "passed_base_tests": 258
+        }
+      },
+      "paired": {
+        "both_passed": 201,
+        "baseline_only": 44,
+        "pruned_only": 13,
+        "neither_passed": 120,
+        "delta_pp": -8.201058,
+        "baseline_only_task_ids": [
+          "Mbpp/56",
+          "Mbpp/61",
+          "Mbpp/67",
+          "Mbpp/80",
+          "Mbpp/95",
+          "Mbpp/129",
+          "Mbpp/131",
+          "Mbpp/141",
+          "Mbpp/167",
+          "Mbpp/172",
+          "Mbpp/238",
+          "Mbpp/245",
+          "Mbpp/251",
+          "Mbpp/252",
+          "Mbpp/265",
+          "Mbpp/273",
+          "Mbpp/274",
+          "Mbpp/285",
+          "Mbpp/301",
+          "Mbpp/388",
+          "Mbpp/446",
+          "Mbpp/457",
+          "Mbpp/465",
+          "Mbpp/555",
+          "Mbpp/559",
+          "Mbpp/562",
+          "Mbpp/564",
+          "Mbpp/568",
+          "Mbpp/581",
+          "Mbpp/583",
+          "Mbpp/586",
+          "Mbpp/594",
+          "Mbpp/635",
+          "Mbpp/641",
+          "Mbpp/734",
+          "Mbpp/736",
+          "Mbpp/758",
+          "Mbpp/762",
+          "Mbpp/775",
+          "Mbpp/777",
+          "Mbpp/778",
+          "Mbpp/784",
+          "Mbpp/788",
+          "Mbpp/791"
+        ],
+        "pruned_only_task_ids": [
+          "Mbpp/3",
+          "Mbpp/9",
+          "Mbpp/65",
+          "Mbpp/89",
+          "Mbpp/125",
+          "Mbpp/283",
+          "Mbpp/418",
+          "Mbpp/421",
+          "Mbpp/454",
+          "Mbpp/580",
+          "Mbpp/732",
+          "Mbpp/785",
+          "Mbpp/792"
+        ]
+      }
+    },
+    "cruxeval_o": {
+      "name": "CRUXEval-O",
+      "total": 800,
+      "protocol": {
+        "prompt_sha256": "bfaf27756e1c275db28b978e03e0c6be7f5411999936ad02dd82293d50d54c93",
+        "dataset_revision": "190faf16d175b5847b0af05d937872b1fb395942",
+        "docker_image": "python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+        "worker_sha256": "8075f7711ed92c336a1deab82c42b24eb62086ce73fad03dda4e06601c5edffe",
+        "dataset_sha256": "8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96",
+        "executor_sha256": "3da60293cb6d75115920acd7c890445810108334d6f787a6e6d6955aef166a2f"
+      },
+      "models": {
+        "qwen25_7b_base": {
+          "passed": 366,
+          "pass_at_1_pct": 45.75,
+          "generation_sha256": "e4cf12deaf276e5f5e4c0ab9b3713a33d2f817d45d42a5b5aaf823d7538e7d3b",
+          "verdicts_sha256": "8cc188232a124f146a2c575f18c45a4ab48eeb33ce53160ae2a94fba83197b6f"
+        },
+        "qwen25_7b_mbpp1920": {
+          "passed": 328,
+          "pass_at_1_pct": 41.0,
+          "generation_sha256": "e6187941e627c907d96c0753839aa4477d1bba0bb497c090dc9716cd810862c6",
+          "verdicts_sha256": "4cf771fd93da2cccc0b3ca206b4aea9f7ef8efc6902746469b3eee46ae209258"
+        }
+      },
+      "paired": {
+        "both_passed": 312,
+        "baseline_only": 54,
+        "pruned_only": 16,
+        "neither_passed": 418,
+        "delta_pp": -4.75,
+        "baseline_only_task_ids": [
+          "sample_2",
+          "sample_20",
+          "sample_27",
+          "sample_40",
+          "sample_46",
+          "sample_47",
+          "sample_78",
+          "sample_82",
+          "sample_91",
+          "sample_96",
+          "sample_102",
+          "sample_103",
+          "sample_109",
+          "sample_117",
+          "sample_122",
+          "sample_138",
+          "sample_140",
+          "sample_196",
+          "sample_217",
+          "sample_230",
+          "sample_234",
+          "sample_257",
+          "sample_282",
+          "sample_318",
+          "sample_328",
+          "sample_335",
+          "sample_383",
+          "sample_399",
+          "sample_415",
+          "sample_429",
+          "sample_453",
+          "sample_473",
+          "sample_476",
+          "sample_495",
+          "sample_496",
+          "sample_508",
+          "sample_510",
+          "sample_522",
+          "sample_567",
+          "sample_578",
+          "sample_588",
+          "sample_596",
+          "sample_621",
+          "sample_635",
+          "sample_653",
+          "sample_662",
+          "sample_704",
+          "sample_734",
+          "sample_755",
+          "sample_760",
+          "sample_780",
+          "sample_789",
+          "sample_794",
+          "sample_798"
+        ],
+        "pruned_only_task_ids": [
+          "sample_81",
+          "sample_141",
+          "sample_160",
+          "sample_294",
+          "sample_295",
+          "sample_345",
+          "sample_365",
+          "sample_392",
+          "sample_403",
+          "sample_405",
+          "sample_426",
+          "sample_481",
+          "sample_548",
+          "sample_575",
+          "sample_625",
+          "sample_634"
+        ]
+      }
+    },
+    "humaneval_xl_en": {
+      "name": "HumanEval-XL EN",
+      "total": 80,
+      "protocol": {
+        "prompt_sha256": "48b981b187bb7c209e9205ceaeea17a1afaf9181176f972fae485486d51da28e",
+        "dataset_revision": "1e9301f6cfc2d3481a7f7e44569982285238ac99",
+        "docker_image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+        "worker_sha256": "ae3179120343b118be267fa8dcf17bd9107c10d8dfc32e2f37b55bfb85321e13",
+        "executor_sha256": "43cf020c7e55e76a1bcc576d2613a002947c40df4e22186abb59f15909599851",
+        "dataset_sha256": "2dd30a506019dc197fee7b94c367c469f46b95906c0842836a16f1f9acf4eeaa"
+      },
+      "models": {
+        "qwen25_7b_base": {
+          "passed": 40,
+          "pass_at_1_pct": 50.0,
+          "generation_sha256": "52d7dec18c0109a098deaebb579a27efdfb8f1a1ac39fef823f25f00ac27d048",
+          "verdicts_sha256": "d46259c4e19475a8684e2d019381fc94746c4bfa59847b8576633bfde5f13700"
+        },
+        "qwen25_7b_mbpp1920": {
+          "passed": 34,
+          "pass_at_1_pct": 42.5,
+          "generation_sha256": "2b84d07c847086c2c2ecd86910e77ac438560e3123186f617d25a3bc9e0411df",
+          "verdicts_sha256": "232a2c5f691f83214caaef122b947d27bc80e6aaea85e7adaf0f3122daad3b87"
+        }
+      },
+      "paired": {
+        "both_passed": 31,
+        "baseline_only": 9,
+        "pruned_only": 3,
+        "neither_passed": 37,
+        "delta_pp": -7.5,
+        "baseline_only_task_ids": [
+          "python/27",
+          "python/31",
+          "python/41",
+          "python/52",
+          "python/62",
+          "python/70",
+          "python/72",
+          "python/73",
+          "python/74"
+        ],
+        "pruned_only_task_ids": [
+          "python/1",
+          "python/49",
+          "python/69"
+        ]
+      }
+    },
+    "humaneval_xl_ru": {
+      "name": "HumanEval-XL RU",
+      "total": 80,
+      "protocol": {
+        "prompt_sha256": "0e5ff150663bb9c666bc59f7441136d31b36fc88f345c4781defa1bef726d589",
+        "dataset_revision": "1e9301f6cfc2d3481a7f7e44569982285238ac99",
+        "docker_image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+        "worker_sha256": "ae3179120343b118be267fa8dcf17bd9107c10d8dfc32e2f37b55bfb85321e13",
+        "executor_sha256": "43cf020c7e55e76a1bcc576d2613a002947c40df4e22186abb59f15909599851",
+        "dataset_sha256": "e754236c0b7f1c095c3db708928051ce32a38609711a74c75cae9c881ee6d4f0"
+      },
+      "models": {
+        "qwen25_7b_base": {
+          "passed": 36,
+          "pass_at_1_pct": 45.0,
+          "generation_sha256": "6088ddb8b696d4b7273d4c84d15572c2b2466183a76a6eff0909aa29d3d2af37",
+          "verdicts_sha256": "9468710fd9082ea97380ebe406593d942ff903cdfeefdb170345e9710d73c81d"
+        },
+        "qwen25_7b_mbpp1920": {
+          "passed": 33,
+          "pass_at_1_pct": 41.25,
+          "generation_sha256": "9c903e4a0a0a1c526dd3c95ef031914cc268c7d6a91eb9d47a94e738a233fc55",
+          "verdicts_sha256": "fd9538f87b05893986b05906d64b2aaeb003956d5b630854d2c85b56f0ec04ac"
+        }
+      },
+      "paired": {
+        "both_passed": 29,
+        "baseline_only": 7,
+        "pruned_only": 4,
+        "neither_passed": 40,
+        "delta_pp": -3.75,
+        "baseline_only_task_ids": [
+          "python/23",
+          "python/26",
+          "python/38",
+          "python/41",
+          "python/43",
+          "python/70",
+          "python/72"
+        ],
+        "pruned_only_task_ids": [
+          "python/48",
+          "python/49",
+          "python/69",
+          "python/76"
+        ]
+      }
+    }
+  },
+  "pooled_by_prompt": {
+    "total_per_model": 1502,
+    "models": {
+      "qwen25_7b_base": {
+        "passed": 768,
+        "pass_at_1_pct": 51.131824
+      },
+      "qwen25_7b_mbpp1920": {
+        "passed": 681,
+        "pass_at_1_pct": 45.339547
+      }
+    },
+    "paired": {
+      "both_passed": 636,
+      "baseline_only": 132,
+      "pruned_only": 45,
+      "neither_passed": 689
+    },
+    "delta_pp": -5.792277
+  }
+}

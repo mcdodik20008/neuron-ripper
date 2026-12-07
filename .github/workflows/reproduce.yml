@@ -1,0 +1,19 @@
+name: Reproduce paper tables
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m pip install numpy==2.4.6 filelock
+      - run: python -m neuron_ripper.experiments.paper_controls.runner verify

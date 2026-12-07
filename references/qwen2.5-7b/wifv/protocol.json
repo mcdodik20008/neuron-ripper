@@ -1,0 +1,50 @@
+{
+  "question": "At identical FFN width and INT4 size, does centering the solution-token activations before measuring channel importance change Python program-generation pass@1?",
+  "method_source": "An et al., Fluctuation-based Adaptive Structured Pruning for Large Language Models, AAAI 2024, Table 3, WIFV (doi:10.1609/aaai.v38i10.28960). We test this ranking criterion with a fixed FFN budget, no bias compensation, no redistribution across layers or modules, and no retraining.",
+  "variant": "channel_wifv",
+  "comparison": "Reuse the historical channel_compute outputs from references/qwen2.5-7b/control-verdicts.csv. The archival compute scores were known before this protocol. The new profile and model will be produced after committing it.",
+  "model": {
+    "source": "Qwen/Qwen2.5-7B@d149729398750b98c0af14eb82c78cfe92750796",
+    "parent_checkpoint_sha256": "b23081376bca1ce3aa66b745ad903bd085ed12a687f3491eda312bf02df1c791",
+    "compute_checkpoint_sha256": "10cc66445fc8b30a467961e43796feb39f4e5a40ffba671ba43667cf87b51b2e",
+    "compute_mask_sha256": "87aa3131deb26c80efa3a47dc891355de1b6089c1ef33a991af8d1a6add4813f",
+    "tokenizer_sha256": "3ca1227859cf284134c0899dc538ae769e82517c930ad116d2037e457844136c",
+    "vocabulary": "98916 retained tokens; 98944 padded rows",
+    "layers": 28,
+    "initial_ffn_width": 18944,
+    "removed_per_layer": 1920,
+    "remaining_ffn_width": 17024,
+    "compact_parameters": 6656824832
+  },
+  "pruning": {
+    "profile": "Original BF16 FFN activations entering down_proj on the local RTX 3070 using the existing compute span. Token-weighted pooling over 128 MBPP-train problem/solution pairs, including the last prompt position predicting the first solution token.",
+    "mbpp_train_pairs_sha256": "745689492eb0daafd1ceaa488d69933e72dc67405f5dfddaea4a315f18e5b4fb",
+    "solution_positions": 8079,
+    "score": "For each original channel j independently in each layer: sum_i(W_down[i,j]^2) * sum_t((a[t,j]-mean_t(a[t,j]))^2)/(8079-1). Accumulate the sample variance and the squared BF16 weight column norm in FP64. Rank the resulting FP64 scores in ascending order, breaking ties by ascending original channel ID.",
+    "audit": "Check the MBPP pair hash and position count, finiteness of importance scores, and the number and uniqueness of removed IDs per layer. Report overlap with the actual archived compute mask. Use prior local compute profiling as a device-matched cross-check."
+  },
+  "quantization": "Identical channel-selection calibration and worker recipe: 128 continuous windows of 2048 compact-tokenizer WikiText-2 train tokens; symmetric GPTQ-INT4, group 128, damp_percent 0.1, desc_act false, batch 1, same 196 projections and no change to the compact tokenizer.",
+  "calibration_input_jsonl_sha256": "7422fac8d9bf43f8ac7a7b7eec83eef74b73d80b46b935ef5ba5e22ce3e04d1d",
+  "benchmark": "Use the same 1502 ordered prompt payloads, per-suite decoding limits, batch schedules, pinned scoring workers and greedy single attempt as the archived compute run. Verify hashes against channel-selection/report.json and the benchmark protocol in matched-gptq/report.json.",
+  "primary": {
+    "group": "program_generation_542",
+    "suites": {"humaneval_plus": 164, "mbpp_plus": 378},
+    "contrast": "wifv_minus_compute",
+    "interpretation": "Two-sided 95% interval wholly above zero favors WIFV and wholly below zero favors compute. An interval including zero leaves the direction unresolved. No equivalence margin."
+  },
+  "secondary": {
+    "groups": ["common_1342", "all_1502", "humaneval_plus", "mbpp_plus", "cruxeval_o", "humaneval_xl_en", "humaneval_xl_ru", "xl_bilingual_160"],
+    "interpretation": "Report the same paired contrast by group and suite. Secondary intervals are exploratory and unadjusted for multiplicity."
+  },
+  "confidence_interval": {
+    "method": "Paired, stratified percentile bootstrap of per-task WIFV-minus-compute differences at fixed suite sizes. Resample the two XL translations of a task jointly when both are included.",
+    "replicates": 100000,
+    "rng": "NumPy PCG64",
+    "seed": 20261205,
+    "quantile_method": "linear"
+  },
+  "known_before_wifv": {
+    "compute_passed": {"program_generation_542": 261, "common_1342": 582, "all_1502": 640},
+    "compute_weight_bytes": 4513334520
+  }
+}

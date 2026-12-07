@@ -1,0 +1,32 @@
+{
+  "question": "Does solution-token activation RMS improve channel selection over the column norm alone when the model loses 3840 FFN channels per layer?",
+  "parent": "Qwen/Qwen2.5-7B@d149729398750b98c0af14eb82c78cfe92750796",
+  "treatment": "For each rule, physically remove the lowest-ranked 3840 of 18944 original channels in each of 28 layers, leaving 15104 channels per layer. Reuse the same 98944-row compact vocabulary.",
+  "rules": {
+    "compute3840": "Rank by solution-token activation RMS multiplied by down_proj column L2 norm, on the same MBPP-train references as compute1920.",
+    "norm3840": "Rank by down_proj column L2 norm alone, using the same FP32 procedure as norm1920."
+  },
+  "rank_provenance": "Record the source and hash of each physical mask and the device of the compute profile. For cross-budget comparisons report the intersection of each 1920-channel mask with its 3840-channel mask in the original coordinates. If compute is reprofiled, also compare its local 1920-cut to the historical 1920 mask, so differences between profiles remain visible.",
+  "quantization": "Hold constant the channel-selection GPTQ-INT4 protocol and its 128 continuous WikiText-2 windows of 2048 tokens.",
+  "calibration_input_jsonl_sha256": "7422fac8d9bf43f8ac7a7b7eec83eef74b73d80b46b935ef5ba5e22ce3e04d1d",
+  "endpoint": "One greedy attempt per archived prompt, original scoring workers, fixed suite sizes and ordered task IDs from the 1920-channel comparison.",
+  "primary": {
+    "group": "program_generation_542",
+    "suites": {"humaneval_plus": 164, "mbpp_plus": 378},
+    "contrast": "compute3840_minus_norm3840",
+    "interpretation": "A two-sided 95% interval wholly above zero favors compute3840 for this suite mix. An interval wholly below zero favors norm3840. An interval containing zero leaves the direction unresolved."
+  },
+  "secondary": {
+    "contrasts": ["compute3840_minus_compute1920", "norm3840_minus_norm1920", "(compute3840 - norm3840) - (compute1920 - norm1920)"],
+    "groups": ["program_generation_542", "common_1342", "all_1502", "humaneval_plus", "mbpp_plus", "cruxeval_o", "humaneval_xl_en", "humaneval_xl_ru", "xl_bilingual_160"],
+    "interpretation": "Also report compute3840_minus_norm3840 outside the primary group. Positive interaction means the compute advantage is larger at 3840. Cross-budget comparisons incorporate any rank differences induced by local reprofiling. All secondary intervals are exploratory and unadjusted for multiplicity."
+  },
+  "confidence_interval": {
+    "method": "Stratified paired percentile bootstrap of per-task differences. For the interaction compute the four-model contrast on each task before resampling. Use fixed benchmark sizes and jointly resample the 80 XL translation pairs when both languages enter.",
+    "replicates": 100000,
+    "rng": "NumPy PCG64",
+    "seed": 20261205,
+    "quantile_method": "linear"
+  },
+  "known_at_design": "The original compute1920 solved 261/542 and 640/1502. No answers from norm1920, compute3840 or norm3840 were available when this protocol was written."
+}

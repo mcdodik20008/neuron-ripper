@@ -1,0 +1,33 @@
+{
+  "question": "At the same vocabulary and FFN width, does weighting the output-projection column norm by solution-token activation RMS improve program generation over the weight norm alone?",
+  "new_variant": "norm",
+  "parent": "Qwen/Qwen2.5-7B@d149729398750b98c0af14eb82c78cfe92750796",
+  "pruning": "Rank original down_proj columns by ascending L2 norm in float32; break ties by original channel ID. Remove 1920 per layer in each of 28 layers. Reuse the 98944-row compact vocabulary.",
+  "quantization": "Reuse the channel-selection GPTQ-INT4 protocol and its 128 continuous WikiText-2 training windows of 2048 tokens.",
+  "calibration_input_jsonl_sha256": "7422fac8d9bf43f8ac7a7b7eec83eef74b73d80b46b935ef5ba5e22ce3e04d1d",
+  "endpoint": "One greedy attempt per archived prompt, scored by the original workers. Pool counts per prompt at fixed suite sizes.",
+  "primary": {
+    "group": "program_generation_542",
+    "suites": {"humaneval_plus": 164, "mbpp_plus": 378},
+    "contrast": "compute_minus_norm",
+    "interpretation": "A two-sided 95% interval wholly above zero supports an advantage for compute on this suite mix. An interval wholly below zero favors norm. An interval containing zero leaves the direction unresolved."
+  },
+  "secondary": {
+    "contrasts": ["full_minus_norm", "random0_minus_norm", "random1_minus_norm", "random2_minus_norm"],
+    "groups": ["program_generation_542", "common_1342", "all_1502", "humaneval_plus", "mbpp_plus", "cruxeval_o", "humaneval_xl_en", "humaneval_xl_ru", "xl_bilingual_160"],
+    "interpretation": "Also report compute_minus_norm outside the primary group. All secondary intervals are exploratory and unadjusted for multiplicity."
+  },
+  "confidence_interval": {
+    "method": "Stratified paired percentile bootstrap of per-task differences with fixed suite sizes. When both XL languages are included, resample their 80 translation pairs jointly.",
+    "replicates": 100000,
+    "rng": "NumPy PCG64",
+    "seed": 20261205,
+    "quantile_method": "linear"
+  },
+  "mask_overlap": "Count common removed original channel IDs within each layer, then sum across layers. Denominator: 53760 removed channel slots per mask.",
+  "known_before_norm_answers": {
+    "source": "../channel-selection/report.json",
+    "primary_passed": {"compute": 261, "full": 262, "random0": 174, "random1": 209, "random2": 162},
+    "all_1502_passed": {"compute": 640, "full": 647, "random0": 488, "random1": 534, "random2": 467}
+  }
+}

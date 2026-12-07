@@ -1,0 +1,14 @@
+{
+  "rule": "norm",
+  "source_model": "Qwen/Qwen2.5-7B",
+  "revision": "d149729398750b98c0af14eb82c78cfe92750796",
+  "parent_checkpoint_sha256": "b23081376bca1ce3aa66b745ad903bd085ed12a687f3491eda312bf02df1c791",
+  "score": "L2 norm of each original BF16 down_proj column, accumulated in FP32 on CPU",
+  "order": "ascending score, then ascending original channel ID",
+  "layers": 28,
+  "source_ffn_width": 18944,
+  "removed_per_layer": 1920,
+  "mask_format": "Packed uint8 removal indicators, little-endian bit order along channel axis",
+  "checksum_format": "Little-endian uint32 removal IDs in layer order, sorted by original ID in each layer",
+  "sorted_removals_sha256": "f0721cf4e9590a2c10c455d9581852a8c321b485d54559881b216239a13359a1"
+}

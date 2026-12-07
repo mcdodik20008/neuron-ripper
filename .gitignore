@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+/.venv/
+/runs/
+/dist/
+/article/out/
+/weights/
+/data/wiki_cal.json
+/data/wiki_eval.json
+/references/qwen2.5-7b/code-benchmarks/generations/
+/.idea/
+/.reference-aiopslab/

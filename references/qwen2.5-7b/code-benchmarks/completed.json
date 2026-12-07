@@ -1,0 +1,42 @@
+{
+  "qwen25_7b_base/humaneval_plus": {
+    "rows": 164,
+    "sha256": "8ccce49d3ac81d10155ab66b3156e100afb79ff8016d0e60edbe359b2ca0cb3d"
+  },
+  "qwen25_7b_base/mbpp_plus": {
+    "rows": 378,
+    "sha256": "10dbd645cc2e9fc8e11b66f8272f6434b2f158716f82467acfeeac7de937948e"
+  },
+  "qwen25_7b_base/cruxeval_o": {
+    "rows": 800,
+    "sha256": "e4cf12deaf276e5f5e4c0ab9b3713a33d2f817d45d42a5b5aaf823d7538e7d3b"
+  },
+  "qwen25_7b_base/humaneval_xl_en": {
+    "rows": 80,
+    "sha256": "52d7dec18c0109a098deaebb579a27efdfb8f1a1ac39fef823f25f00ac27d048"
+  },
+  "qwen25_7b_base/humaneval_xl_ru": {
+    "rows": 80,
+    "sha256": "6088ddb8b696d4b7273d4c84d15572c2b2466183a76a6eff0909aa29d3d2af37"
+  },
+  "qwen25_7b_mbpp1920/humaneval_plus": {
+    "rows": 164,
+    "sha256": "ef8dee2531d08c6504e16514d56e2aee761e65141f1759c62134d2425b0fa928"
+  },
+  "qwen25_7b_mbpp1920/mbpp_plus": {
+    "rows": 378,
+    "sha256": "1e10774ac01a0ef0471bdf00a6415347fcb74c107e7ceb3cff2fcda205f01b88"
+  },
+  "qwen25_7b_mbpp1920/cruxeval_o": {
+    "rows": 800,
+    "sha256": "e6187941e627c907d96c0753839aa4477d1bba0bb497c090dc9716cd810862c6"
+  },
+  "qwen25_7b_mbpp1920/humaneval_xl_en": {
+    "rows": 80,
+    "sha256": "2b84d07c847086c2c2ecd86910e77ac438560e3123186f617d25a3bc9e0411df"
+  },
+  "qwen25_7b_mbpp1920/humaneval_xl_ru": {
+    "rows": 80,
+    "sha256": "9c903e4a0a0a1c526dd3c95ef031914cc268c7d6a91eb9d47a94e738a233fc55"
+  }
+}

@@ -1,0 +1,15 @@
+# CPU dependencies for evalplus.evaluate and evalplus.sanitize on Python 3.11.
+# datasets is imported by evalplus.data even when both datasets are supplied locally.
+appdirs==1.4.4
+datasets==3.6.0
+numpy==1.26.4
+pandas==2.2.3
+psutil==6.1.1
+pyarrow==18.1.0
+rich==14.2.0
+tempdir==0.7.1
+termcolor==2.5.0
+tqdm==4.67.1
+tree-sitter==0.25.2
+tree-sitter-python==0.23.6
+wget==3.2
