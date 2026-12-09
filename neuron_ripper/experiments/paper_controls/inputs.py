@@ -7,7 +7,7 @@ from array import array
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .channels import BUDGET_REMOVE, CHANNELS, LAYERS, REFS, REMOVE, WIDTH, published_mask
+from .channels import BUDGET_REMOVE, CHANNELS, LAYERS, REFS, REMOVE, VOCAB_REMOVE, WIDTH, published_mask
 
 BASE_REV = "d149729398750b98c0af14eb82c78cfe92750796"
 BASE_FILES = ("config.json", "generation_config.json", "merges.txt", "tokenizer_config.json", "tokenizer.json",
@@ -134,7 +134,7 @@ def export(source, output, rule, count=REMOVE):
     from safetensors.torch import save_file
     from neuron_ripper.models.checkpoints.fingerprint import local_checkpoint_sha256
 
-    if count not in (REMOVE, BUDGET_REMOVE) or (count == BUDGET_REMOVE and rule not in ("norm", "compute")):
+    if count not in (REMOVE, BUDGET_REMOVE, VOCAB_REMOVE) or (count == BUDGET_REMOVE and rule not in ("norm", "compute")) or (count == VOCAB_REMOVE and rule != "vocab"):
         raise ValueError(f"Unknown rule and budget: {rule}, {count}")
     removed = published_mask(rule, count)
     target = bf16_directory(output, rule, count)
@@ -181,7 +181,7 @@ def export(source, output, rule, count=REMOVE):
                         pad = plan.padded_vocab_size - rows.shape[0]
                         tensor = torch.nn.functional.pad(rows, (0, 0, 0, pad))
                         del rows
-                    elif ".mlp." in key:
+                    elif ".mlp." in key and count > 0:
                         layer = int(key.split(".")[2])
                         axis = 1 if ".down_proj." in key else 0
                         tensor = tensor.index_select(axis, keep[layer])

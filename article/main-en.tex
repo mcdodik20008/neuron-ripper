@@ -1,0 +1,217 @@
+% !TeX program = xelatex
+% Build in article/: pdflatex main-en.tex, bibtex main-en, then pdflatex main-en.tex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+\hypersetup{pdftitle={FFN Channel Selection in Qwen2.5-7B at a Fixed Model Size},
+  pdfauthor={Aleksei Aleksandrovich Kaspshitskii},pdflang={en}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\artifactpath}{\nolinkurl}
+\newenvironment{resulttable}[2]{%
+  \par\addvspace{\medskipamount}\noindent\begin{minipage}{\linewidth}%
+  \refstepcounter{table}\label{#1}\textbf{Table \thetable. #2}\par\smallskip
+  \centering\small\ignorespaces
+}{\par\end{minipage}\par\addvspace{\medskipamount}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries FFN Channel Selection in Qwen2.5-7B\\[2pt] at a Fixed Model Size\par}
+  \vspace{5pt}
+  {\large Vocabulary and FFN Pruning, Activation Calibration, and GPTQ-INT4 Evaluation\par}
+  \medskip Aleksei Aleksandrovich Kaspshitskii\par
+  9 December 2026
+\end{center}
+
+\section*{Abstract}
+We study how feed-forward network (FFN) channel selection affects Qwen2.5-7B Base after structured pruning and GPTQ-INT4 quantization. Our primary metric is pass@1 on 542 HumanEval+ and MBPP+ tasks. With 1,920 channels removed per layer, each model's weight files occupied 4.20~GiB. Selection by weight norm produced 57 passing solutions. Weighting the norm by activations on the reference solution yielded 261, using the entire prompt and solution yielded 262, and calibrating on a mixed non-MBPP corpus (English and Russian prose, Kotlin, and Python) yielded 268, whereas three random masks ranged from 162 to 209. Solution-activation selection improved pass@1 over weight-norm selection by 37.64 percentage points (paired 95\% confidence interval, \(+33.21\) to \(+42.07\)); the difference between mixed-domain and solution calibration was \(+1.29\) percentage points (\(-2.58\) to \(+5.17\)). Selection by weighted input feature variance (WIFV) produced 245 passing solutions out of 542, a difference of \(-2.95\) percentage points relative to the second-moment criterion at the same token positions (\(-6.27\) to \(+0.37\)). With 3,840 channels removed per layer and 3.92~GiB of weights, solution-activation and weight-norm selection produced 228 and 10 passing solutions, respectively, a difference of 40.22 percentage points (\(+36.16\) to \(+44.28\)). In a separate comparison with matched GPTQ calibration, vocabulary pruning alone reduced the 7B weight files by 13.66\% (to 4.48~GiB) and achieved 695 of 1,502 passing responses (46.27\%) versus 687 (45.74\%) for the original model, whereas also removing 1,920 FFN channels per layer reduced weights to 4.20~GiB (\(-19.05\%\)) and pass@1 to 43.28\% (650 of 1,502).
+
+\section{Research Question and Related Work}
+At a fixed FFN width, two models can occupy the exact same amount of memory yet differ sharply in the tasks they solve. We address four questions: (1)~do activations provide information for channel selection beyond weight norms alone; (2)~does selection depend on which token positions we measure or on using activation variance instead of the second moment; (3)~is calibration on MBPP Python solutions necessary, or does a non-MBPP multi-domain corpus suffice; and (4)~how much of the memory reduction and pass@1 change comes from vocabulary pruning alone versus FFN pruning? We compare weight-norm selection, activation-based selection on the full prompt--solution pair, on reference-solution positions, FLAP's weighted input feature variance (WIFV) on the same solution positions, and a four-domain non-MBPP corpus, alongside a vocabulary-only control.
+
+Wanda uses input activations to select individual weights. At 50\% unstructured sparsity in LLaMA-7B, Wanda obtained a WikiText perplexity of 7.26, compared with 17.29 for weight-magnitude pruning (lower is better)~\cite[Table~3]{wanda}. An et al.\ compared several channel-ranking criteria for structured pruning. At 50\% pruning in LLaMA-7B with a uniform budget across layers and modules (UL-UM), WikiText-2 perplexity was 84.79 with weighted input feature norm (WIFN) and 57.57 with weighted input feature variance (WIFV)~\cite[Table~3]{flap}. Here, we prune FFN channels and measure whether the first generated program passes its tests.
+
+Puccioni et al.\ studied the composition of the calibration corpus. After pruning CodeLlama-13B-Instruct with Wanda, pass@10 on Python HumanEval was 61.0\% with \texttt{py\_alpaca} calibration and 56.1\% with Java calibration~\cite[Section~III, Table~IV]{puccioni}. We compare activation-based rules on the same 128 Python pairs and also test a balanced 128-passage non-MBPP corpus (English and Russian prose, Kotlin, and Python) under single greedy generation.
+
+Flab-Pruner combines vocabulary, FFN channel, and layer pruning. On the original HumanEval, CodeQwen in INT4 (AutoAWQ) achieved 75.00\% pass@1 before pruning, 71.95\% after pruning, and 77.44\% after additional training. On CRUXEval-O, exact-match accuracy for the three variants was 36.88\%, 31.25\%, and 40.50\%, respectively~\cite[Table~5]{flab}. We measure pruning effects in base models without further training and separate vocabulary-only pruning from joint vocabulary and FFN pruning.
+
+Galanti et al.\ compared two sizes of Qwen2.5-Coder-Instruct. The 7B GPTQ-4 model occupied 5.58~GB and achieved 80.8\% pass@1 on HumanEval+, whereas the 3B BF16 model occupied 6.17~GB and achieved 77.4\%. On MBPP+, the scores were 71.2\% and 61.6\%. Those sizes are in decimal gigabytes, and pass@1 was estimated from 50 generations per task~\cite[Table~9]{fewerbits}. Our 3B comparison asks the same practical question for base models with greedy decoding (Table~\ref{tab:common}).
+
+\section{Method and Calibration Data}
+\textbf{Vocabulary.} The original Qwen2.5 checkpoint~\cite{qwen} has 152,064 rows in its embedding matrix. In its byte-level BPE tokenizer, we kept every single-byte token, every added token, and every multibyte token that decodes entirely to ASCII, Cyrillic (U+0400 through U+04FF), or selected punctuation, currency, and mathematical symbols. For each retained token, we restored both components of every required BPE merge recursively down to the original bytes. We reassigned IDs in their original order, retaining 98,916 token IDs. We padded the embedding and output matrices to 98,944 rows, a multiple of 128. Our English and Russian results leave performance on other writing systems untested.
+
+\textbf{FFN channels.} After vocabulary pruning, we measured activation \(a(t)\) at the input to the FFN down-projection for each channel \(j\) in layer \(\ell\). Let \(w=\|W^{\mathrm{down}}_{\ell,:,j}\|_2\), \(n=|S|\), and let \(\bar a\) be the mean over positions \(t\in S\). The root-mean-square activation score and the WIFV score are
+\[
+ s_{\ell j}=w\sqrt{\frac{1}{n}\sum_{t\in S}a(t)^2},
+ \qquad
+ v_{\ell j}=w^2\,\frac{\sum_{t\in S}(a(t)-\bar a)^2}{n-1}.
+\]
+The scores \(s_{\ell j}\) and \(s_{\ell j}^2\) rank channels identically. The squared score multiplies \(w^2\) by the second moment of the activations. WIFV from FLAP~\cite{flap} multiplies \(w^2\) by their sample variance. For WIFV, we computed in FP64 both the sample variance and the sum of squared entries of the original BF16 weight column. The \textit{norm} rule uses \(w\) alone. Removing the 1,920 or 3,840 lowest-scoring channels from each of the 28 layers reduces the FFN width from 18,944 to 17,024 or 15,104, respectively. With vocabulary pruning, the two budgets leave 6.657 and 6.079 billion parameters, respectively, from the original 7.616 billion. The matrices remain dense.
+
+\textbf{Calibration corpora and token positions.} Our primary corpus consists of 128 prompt--solution pairs from the MBPP training split~\cite{mbpp}. With the reference solution supplied as input, the \textit{compute} span includes the last prompt token, which predicts the first code token, and all solution tokens (8,079 of 10,228 positions, 79.0\%). The \textit{full} rule also includes the other 2,149 prompt positions. Ties are broken by removing the lower original channel ID first. All 128 reference programs passed their task tests, and detected overlaps in IDs, text, code structure, and tests were excluded (\artifactpath{data/calibration/mbpp-train/manifest.json}). To test dependence on MBPP, we built a second corpus (\textit{mixed}) of 128 passages of 80 tokens each (10,240 tokens total): 32 each from English Wikipedia, Russian Wikipedia, Kotlin (\texttt{JetBrains/KExercises}), and open-source Python (\texttt{Nan-Do/code-search-net-python}), with zero substring, long-line, or 10-line shingle overlap against all five evaluation suites and the MBPP training split (\artifactpath{data/calibration/mixed-domain/manifest.json}). We did not audit Qwen's pretraining data.
+
+\textbf{Quantization.} We applied GPTQ~\cite{gptq} with symmetric 4-bit weights to the attention and FFN linear projections. Calibration used the WikiText-2 training split~\cite{wikitext}. The first control holds the vocabulary and input IDs fixed. In the second control, the original and pruned models have different vocabularies, so we fixed the passage boundaries in the source text and verified the resulting token sequences for each vocabulary separately.
+
+\textbf{Evaluation protocol.} The primary metric pools the 164 HumanEval+ and 378 MBPP+ prompts. EvalPlus requires solutions to pass both the original and the additional tests~\cite{evalplus}. CRUXEval-O evaluates execution-output prediction on 800 prompts~\cite{cruxeval}. For HumanEval-XL, we used the same 80 Python tasks with prompts in English and Russian~\cite{xl}. The aggregate across 1,502 prompts gives each prompt equal weight. We resampled both translations of each task together when estimating confidence intervals. Each model produces one response per prompt by greedy decoding. Pass@1 is the fraction of prompts for which that response passes evaluation.
+
+\textbf{Scope.} Our conclusions concern Qwen2.5-7B Base, two pruning budgets, and two calibration corpora (MBPP-train and the four-domain corpus). The three random masks illustrate variability at 1,920 removals per layer. The intervals reflect variability across evaluation tasks for fixed pruning masks. They do not capture variation across model architectures.
+
+\textbf{Reproducibility.} The \href{https://github.com/mcdodik20008/neuron-ripper}{Neuron Ripper} GitHub repository contains the verification code, protocols, and task verdicts. All paths are relative to the repository root. The command below recomputes pass@1, discordant counts, and intervals on CPU from the archived task-level verdicts. It also checks resource measurements against the archived reports. For dependencies, data sources for all six tables, and commands for rerunning generation on GPU, see \artifactpath{neuron_ripper/experiments/paper_controls/README.md}.
+\begin{center}\small\ttfamily
+python -m neuron\_ripper.experiments.paper\_controls.runner verify
+\end{center}
+
+\section{Benchmark Results}
+We first report the original measurements using a publicly available INT4 baseline. We then compare three models (original, vocabulary-only, and vocabulary-plus-FFN) quantized with matched calibration. Both series used byte-identical prompts, and we matched verdicts by benchmark and task ID. The 3B and 7B runs used the same EvalPlus release and tests. The archived 3B run used a different Docker image.
+
+\begin{resulttable}{tab:common}{Three benchmarks shared by the 3B and 7B models}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Weights (GiB) & HumanEval+ & MBPP+ & CRUXEval-O & Total (pass@1)\\
+ & & out of 164 & out of 378 & out of 800 & out of 1,342\\
+\midrule
+3B BF16               & 5.75 & 56 & 192 & 276 & 524 (39.05\%)\\
+7B INT4, off-the-shelf & 5.19 & 71 & 214 & 341 & 626 (46.65\%)\\
+7B INT4, pruned       & 4.20 & 61 & 200 & 321 & 582 (43.37\%)\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+The pruned 7B model produced 58 more correct answers than the 3B model. In the paired comparison, 157 tasks passed only with the pruned 7B model and 99 only with the 3B model. CRUXEval-O accounted for most of the difference (\(+45\) tasks). Across the two program-generation benchmarks, the advantage was \(13/542\), or 2.40 percentage points. The off-the-shelf 7B INT4 model with its full vocabulary also outperformed 3B BF16. This ordering agrees with the Coder-Instruct results of Galanti et al.~\cite[Table~9]{fewerbits}. The ranking alone cannot establish that channel pruning accounts for the advantage over the smaller model.
+
+\begin{resulttable}{tab:quality}{Four 7B variants evaluated on five prompt sets}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+7B variant & HE+ & MBPP+ & CRUX-O & XL EN/RU & Passed (pass@1)\\
+ & /164 & /378 & /800 & /80 each & out of 1,502\\
+\midrule
+Original BF16           & 81 & 245 & 366 & 40 / 36 & 768 (51.13\%)\\
+Pruned BF16             & 72 & 214 & 328 & 34 / 33 & 681 (45.34\%)\\
+Off-the-shelf GPTQ-INT4 & 71 & 214 & 341 & 31 / 30 & 687 (45.74\%)\\
+Pruned GPTQ-INT4        & 61 & 200 & 321 & 31 / 27 & 640 (42.61\%)\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+Each prompt has equal weight in the pooled rate. The pruned GPTQ-INT4 variant here and \textit{compute} in Table~\ref{tab:ablation} are the same checkpoint and yield the same 640 correct responses. In HumanEval-XL, the same 80 tasks are presented in English and Russian. The corresponding 3B run has no scores for these pairs. The BF16 7B runs ran on an RTX~3090, whereas the INT4 runs used an RTX~3070 with different library versions.
+
+The off-the-shelf GPTQ-INT4 entry is the downloaded Xu-Ouyang checkpoint at revision \texttt{ee53f03fb447}. Its configuration lists WikiText-2 as the calibration corpus. For Table~\ref{tab:gptq}, we quantized the original and pruned variants ourselves, starting from the same BF16 revision. That revision, the boundaries of all 128 passages, and the hashes of the input token sequences are recorded in \artifactpath{references/qwen2.5-7b/matched-gptq/report.json}.
+
+\begin{resulttable}{tab:cost}{Generation of all 1,502 responses on the RTX~3070}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+7B INT4 variant & Weight files & Peak reserved VRAM & Generation time\\
+\midrule
+Off-the-shelf baseline & 5.19~GiB & 6.56~GiB & 1 h 17 min 53 s\\
+Pruned                 & 4.20~GiB & 5.65~GiB & 1 h 43 min 22 s\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+The pruned variant used 19.05\% less disk space and scored 3.13 percentage points lower on pass@1. Its generation run took 25~min 29~s longer. We measure peak reserved VRAM using PyTorch's \texttt{max\_memory\_reserved}. Generation time includes writing responses and retrying batches after an out-of-memory error. It excludes weight loading and evaluation. Total time depends in part on response lengths. The per-benchmark metrics are in \artifactpath{references/qwen2.5-7b/code-benchmarks-int4/report.json}.
+
+\section{Control Experiments}
+\subsection*{First control. Channel selection at a fixed budget}
+All variants use the same source checkpoint, the same vocabulary with 98,944 embedding rows, and the same GPTQ input tokens from 128 WikiText-2 windows of 2,048 tokens each. In Table~\ref{tab:ablation}, \textit{norm} serves as a data-free weight-norm baseline, \textit{compute} and \textit{full} implement structural analogs of Wanda and FLAP's WIFN across different token spans, WIFV implements FLAP's weighted variance criterion, and \textit{mixed} evaluates the second-moment score \(s_{\ell j}\) on the four-domain non-MBPP corpus. We computed \(s_{\ell j}\) over all 10,228 MBPP positions for \textit{full}, over the 8,079 solution positions for WIFV, and over all 10,240 tokens of the four-domain corpus for \textit{mixed}. We applied FLAP's ranking criterion with a fixed budget of 1,920 removals per layer and without bias compensation. We preregistered the primary pass@1 contrasts relative to \textit{compute} on 542 tasks before profiling WIFV and \textit{mixed} in \artifactpath{references/qwen2.5-7b/wifv/protocol.json} and \artifactpath{references/qwen2.5-7b/mixed-cal/protocol.json}.
+
+Random masks select 1,920 channels per layer uniformly without replacement. We evaluated all eight variants on the same 1,502 prompts on an RTX~3070. Each variant's weight files occupy exactly 4,513,334,520 bytes.
+
+\begin{resulttable}{tab:ablation}{Channel selection at a weight size of 4.20~GiB}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Selection rule & HE+ & MBPP+ & HE+ and MBPP+ & CRUX-O & XL EN/RU & Passed (pass@1)\\
+ & /164 & /378 & /542 & /800 & /80 each & out of 1,502\\
+\midrule
+Solution (\textit{compute}) & 61 & 200 & 261 & 321 & 31 / 27 & 640 (42.61\%)\\
+Variance (WIFV) & 68 & 177 & 245 & 321 & 36 / 33 & 635 (42.28\%)\\
+Full text (\textit{full}) & 68 & 194 & 262 & 319 & 34 / 32 & 647 (43.08\%)\\
+Mixed (EN/RU/Kt/Py) & 70 & 198 & 268 & 312 & 29 / 28 & 637 (42.41\%)\\
+Weight norm (\textit{norm}) & 24 & 33 & 57 & 183 & 13 / 13 & 266 (17.71\%)\\
+Random, seed 0 & 37 & 137 & 174 & 270 & 22 / 22 & 488 (32.49\%)\\
+Random, seed 1 & 50 & 159 & 209 & 285 & 21 / 19 & 534 (35.55\%)\\
+Random, seed 2 & 30 & 132 & 162 & 271 & 16 / 18 & 467 (31.09\%)\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+Of the 542 program-generation tasks, both models passed 208, WIFV alone passed 37, and \textit{compute} alone passed 53. Pass@1 was 45.20\% for WIFV and 48.15\% for \textit{compute}, a difference of \(-2.95\) percentage points (paired 95\% interval, \(-6.27\) to \(+0.37\)). Across all 1,502 prompts, the difference was \(-0.33\) percentage points (\(-2.06\) to \(+1.40\)). Discordant counts and intervals by benchmark are in \artifactpath{references/qwen2.5-7b/wifv/report.json}.
+
+Mixed-domain calibration (\textit{mixed}) passed 268 of the 542 tasks (49.45\%), the highest score in Table~\ref{tab:ablation}. The difference relative to \textit{compute} was \(+1.29\) percentage points (\(-2.58\) to \(+5.17\)), and relative to \textit{full} it was \(+1.11\) percentage points (\(-2.77\) to \(+4.98\)). On HumanEval+, \textit{mixed} passed 70 tasks versus 61 for \textit{compute} (\(+5.49\) percentage points, \(-1.22\) to \(+12.20\)); across all 1,502 prompts, the difference vs.\ \textit{compute} was \(-0.20\) percentage points (\(-2.20\) to \(+1.80\); \artifactpath{references/qwen2.5-7b/mixed-cal/report.json}). Yet \textit{mixed} shared only 18,407 of 53,760 removals (34.24\%) with archived \textit{compute}, 20,465 (38.07\%) with \textit{full}, and 5,414--5,480 (\(\approx 10.1\%\)) with the random masks.
+
+In the comparison of \textit{compute} and \textit{norm}, 216 of the 542 tasks passed only with \textit{compute} and 12 only with \textit{norm}. The advantage for \textit{compute} was 37.64 percentage points (95\% interval, \(+33.21\) to \(+42.07\)). Even the weakest of the three random masks produced 105 more correct solutions than \textit{norm}. Comparing \textit{compute} against \textit{full}, 42 tasks passed only with \textit{compute} and 43 only with \textit{full}, giving a difference of \(-0.18\) percentage points (\(-3.51\) to \(+3.14\)). We estimated the intervals by paired bootstrap over task IDs within each benchmark, using 100,000 replicates without a multiple-comparison adjustment. The two HumanEval-XL translations were resampled as a pair. The \textit{compute} results were known when we chose the primary metric.
+
+Recomputing \textit{compute} on the RTX~3070 reproduced 53,605 of the 53,760 removals in the archived mask from the RTX~3090 (99.71\%). We did not isolate the effect of those 155 borderline replacements on pass@1. The \textit{norm} mask shared 12,095 of 53,760 removals (22.50\%) with archived \textit{compute} and 11,514 (21.42\%) with \textit{full}. WIFV shared 47,768 of 53,760 removals (88.85\%) with archived \textit{compute}. Relative to that mask, switching to the variance changed 5,992 removals, while including prompt tokens with \textit{full} changed 13,686 (74.54\% overlap). The original ablation and weight-norm reports are in \artifactpath{references/qwen2.5-7b/channel-selection/report.json} and \artifactpath{references/qwen2.5-7b/weight-norm/report.json}.
+
+\subsection*{Second control. Separating vocabulary and FFN pruning with matched GPTQ}
+We quantized three models---the original 7B, a vocabulary-only pruned variant (0 FFN channels removed; 7.235 billion parameters), and the jointly pruned vocabulary-plus-FFN variant (1,920 FFN channels removed per layer)---layer by layer on the same RTX~3070 with GPTQModel 2.2.0. We used symmetric INT4, a group size of 128 weights, a batch size of~1, \texttt{desc\_act=False}, and \texttt{damp\_percent=0.1}. All three models saw the same 128 WikiText-2 training passages in the same order. The original model's tokenizer produced 260,648 tokens, and the compact tokenizer produced 262,145. Peak reserved VRAM during quantization was 6.45~GiB for the original model, 5.96~GiB for vocabulary-only pruning, and 5.55~GiB for joint pruning.
+
+\begin{resulttable}{tab:gptq}{Original, vocabulary-only, and jointly pruned 7B with matched GPTQ calibration on the RTX~3070}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+7B INT4 & Weights & VRAM & Time & tok/s & HE+ and MBPP+ & All prompts\\
+ & GiB & GiB & s & & out of 542 (pass@1) & out of 1,502 (pass@1)\\
+\midrule
+Original & 5.19 & 6.56 & 5,351 & 14.46 & 275 (50.74\%) & 687 (45.74\%)\\
+Vocabulary only & 4.48 & 5.91 & 5,157 & 15.65 & 291 (53.69\%) & 695 (46.27\%)\\
+Vocab + FFN (\textit{compute}) & 4.20 & 5.65 & 5,906 & 17.79 & 255 (47.05\%) & 650 (43.28\%)\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+Tables~\ref{tab:ablation} and~\ref{tab:budget} report the archived \textit{compute} results at 1,920 removals. For Table~\ref{tab:gptq}, we requantized the same pruned BF16 model with GPTQModel~2.2.0 using fixed text boundaries. Of the 128 windows, 127 matched the archived token IDs exactly. One window was one token longer (2,049 tokens). After requantization, the number of correct answers went from 261 to 255 out of 542 (\(-6\)) and from 640 to 650 out of 1,502 (\(+10\)). We did not isolate the effect of the changed window.
+
+Adding the vocabulary-only control (\artifactpath{references/qwen2.5-7b/vocab-only/report.json}) separates the two pruning stages. Vocabulary pruning alone accounts for 71.7\% of the disk-space reduction (0.71 of 0.99~GiB, \(-13.66\%\)), lowers peak VRAM from 6.56 to 5.91~GiB (eliminating both OOM batch splits seen on the original model), and preserves pass@1: 291 versus 275 out of 542 (\(+2.95\) percentage points, 95\% interval \(0.00\) to \(+5.90\)) and 695 versus 687 out of 1,502 (\(+0.53\) percentage points, \(-1.07\) to \(+2.13\)). Subsequent removal of 1,920 FFN channels per layer saves another 0.28~GiB but reduces pass@1 by \(-6.64\) percentage points on program generation (\(-10.33\) to \(-2.95\)) and by \(-3.00\) percentage points across all 1,502 prompts (\(-4.99\) to \(-1.07\)). The total difference between jointly pruned and original 7B was \(-3.69\) percentage points on 542 tasks (\(-7.38\) to \(0.00\)).
+
+Token counts from saved completions explain why the pruned model took longer in Tables~\ref{tab:cost} and~\ref{tab:gptq} (\artifactpath{references/qwen2.5-7b/matched-gptq/generation-length.json}). Across all 1,502 prompts, the original model generated 77,390 tokens (mean 51.52 per prompt; 35 max-length hits), the vocabulary-only model generated 80,720 (53.74; 38 hits), and the jointly pruned model generated 105,062 (69.95; 62 hits). Effective throughput actually increased from 14.46~tok/s (original) to 15.65~tok/s (vocabulary-only) and 17.79~tok/s (jointly pruned, \(+23.0\%\)). Thus, the longer wall-clock time (5,906 vs.\ 5,351~s) reflects 35.8\% more generated tokens rather than slower per-token execution. Run settings and results are in \artifactpath{references/qwen2.5-7b/matched-gptq/report.json}.
+
+The off-the-shelf and requantized versions of the original 7B INT4 model each passed 687 of 1,502 prompts. Their pass/fail verdicts differed on 198 prompts. Both passed 588 prompts, the off-the-shelf model alone passed 99, the requantized model alone passed 99, and both failed 716.
+
+\subsection*{Third control. Increasing pruning to 3,840 channels per layer}
+For \textit{compute} and \textit{norm}, we increased the share of removed FFN channels from 10.14\% to 20.27\% in each layer. We kept the vocabulary, GPTQ inputs, and evaluation prompts fixed. For \textit{compute} at 3,840 removals, we used the full activation profile recorded on the RTX~3070. The larger mask includes all 53,760 removals in the archived \textit{compute} mask from the RTX~3090. The larger \textit{norm} mask likewise contains the smaller one. At 3,840 removals per layer, the two rules shared 35,818 of 107,520 removals (33.31\%).
+
+Before generation, we specified the primary comparison at each budget as the pass@1 difference between \textit{compute} and \textit{norm} on the 542 program-generation tasks. We specified the change in each rule's score when moving to 3,840 removals and the change in the gap between the rules as additional paired comparisons in \artifactpath{references/qwen2.5-7b/pruning-budget/protocol.json}.
+
+\begin{resulttable}{tab:budget}{Quality and resource use at two pruning budgets on the RTX~3070}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{1,920 channels per layer} & \multicolumn{2}{c}{3,840 channels per layer}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Metric & \textit{compute} & \textit{norm} & \textit{compute} & \textit{norm}\\
+\midrule
+HumanEval+ (out of 164)       & 61 & 24 & 55 & 2\\
+MBPP+ (out of 378)            & 200 & 33 & 173 & 8\\
+CRUXEval-O (out of 800)       & 321 & 183 & 298 & 0\\
+HumanEval-XL EN/RU (out of 80 each) & 31/27 & 13/13 & 30/29 & 2/1\\
+\midrule
+HE+ and MBPP+ (out of 542)   & 261 (48.15\%) & 57 (10.52\%) & 228 (42.07\%) & 10 (1.85\%)\\
+All prompts (out of 1,502)   & 640 (42.61\%) & 266 (17.71\%) & 585 (38.95\%) & 13 (0.87\%)\\
+\midrule
+INT4 weights (GiB)           & 4.20 & 4.20 & 3.92 & 3.92\\
+Peak reserved VRAM (GiB)     & 5.65 & 5.65 & 5.37 & 5.37\\
+Active generation time (s)   & 6,202 & 14,333 & 6,664 & 27,251\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+At 3,840 removals per layer, 219 program-generation tasks passed only with \textit{compute}, 1 only with \textit{norm}, and 9 with both. The pass@1 difference was \(+40.22\) percentage points (paired 95\% interval, \(+36.16\) to \(+44.28\)). Across all 1,502 prompts, the gap was 572 correct responses. Per-benchmark results are in \artifactpath{references/qwen2.5-7b/pruning-budget/report.json}.
+
+At 3,840 removals per layer, the weight files occupied 4,212,816,064 bytes for each variant. Quantization took 25~min 40~s for \textit{compute} and 24~min 48~s for \textit{norm}, with peak reserved VRAM of 3.81~GiB. We measured the peaks of 5.55~GiB at 1,920 removals and 3.81~GiB at 3,840 on the RTX~3070 before reloading the models, using GPTQModel~2.2.0 and PyTorch~2.5.1+cu121. Both runs used a batch size of~1 and the same CPU offload settings, with GPU caching of calibration data and forward-pass buffering disabled. Reducing the input width of \texttt{down\_proj} from 17,024 to 15,104 reduces the size of the square GPTQ working matrices for that projection. The \texttt{max\_memory\_reserved} counter measures the PyTorch allocator's total reserved memory, so these measurements cannot isolate the matrices' contribution to the difference.
+
+Active generation time sums the elapsed time in each segment through the last completed batch written to disk, excluding pauses, weight loading, and incomplete batches. On CRUXEval-O, 786 of the 800 \textit{norm} responses and 24 \textit{compute} responses reached the 1,024-new-token limit.
+
+Increasing the number of removals per layer from 1,920 to 3,840 saved a further 286.6~MiB. On the 542 program-generation tasks, \textit{compute} lost 33 passing solutions (\(-6.09\) percentage points, interval from \(-9.78\) to \(-2.58\)) and \textit{norm} lost 47 (\(-8.67\), from \(-11.25\) to \(-6.09\)). The gap grew by 2.58 percentage points (95\% interval for the change in the gap, \(-1.85\) to \(+7.01\), which includes zero).
+
+\section*{Discussion}
+After obtaining the first-budget results, we measured the share of \(\sum_{\ell,j} s_{\ell j}^2\) attributable to removed channels over the 8,079 solution positions. At 1,920 removals per layer, those shares were 0.55\% for \textit{compute} and 44.20\% for \textit{norm}. For \textit{norm}, the last layer accounted for 33.70 percentage points of the 44.20\%. When the last layer is excluded from both numerator and denominator, the shares are 1.26\% and 25.51\%, respectively. Channels with small weight norms can therefore make a substantial aggregate contribution at solution positions. The \textit{norm} variant produced 57 passing programs, compared with 162--209 across the three random masks. The removed share describes one calibration sample and ignores cross-channel covariance. It cannot determine the cause of the pass@1 gap on its own. Per-layer sums are in \artifactpath{references/qwen2.5-7b/pruning-budget/calibration-impact.json}.
+
+At 1,920 removals per layer, all four rules that use activations yielded more passing programs than each of the three random masks. Compared with \textit{compute}, WIFV passed 7 more HumanEval+ tasks and 23 fewer MBPP+ tasks, with the same number of correct CRUXEval-O responses. The primary metric did not establish an advantage for using solution positions over using the full text. Moreover, mixed-domain calibration (\textit{mixed}) without MBPP examples shared only 34.24\% of removed channels with \textit{compute}, yet matched or exceeded it on 542 program-generation tasks (268 vs.\ 261) and improved HumanEval+ (70 vs.\ 61). At this budget, using live activations matters, whereas narrow calibration on MBPP Python solutions is not required.
+
+Two baseline boundaries and quantization variance also merit note. The \textit{norm} rule evaluates only \texttt{down\_proj} columns without accounting for \texttt{gate\_proj} and \texttt{up\_proj} scaling in SwiGLU, and WIFV is tested here as an isolated ranking rule without FLAP's bias compensation or adaptive layer budgets~\cite{flap}. In addition, two original 7B INT4 models with the same 687/1,502 total disagreed on 198 prompts, and shifting one calibration window by one token changed pass counts by \(-6\)/\(+10\). This sets an empirical sensitivity floor for single greedy pass@1 evaluations. Finally, Table~\ref{tab:gptq} shows that vocabulary pruning provides most of the memory savings (13.66\%) with no pass@1 loss and faster generation, whereas the \(-2.46\) percentage-point drop (\(-4.33\) to \(-0.60\)) and longer outputs stem from FFN channel pruning.
+
+The practical comparison with 3B depends on the mix of evaluation tasks. Across the 1,342 shared prompts, \textit{compute} at 3,840 removals gave 526 correct responses, compared with 524 for 3B BF16 (Tables~\ref{tab:common} and~\ref{tab:budget}). The pruned 7B model passed 20 fewer program-generation tasks (228 versus 248) and 22 more execution-output prediction tasks (298 versus 276).
+
+\section*{Conclusion}
+At both pruning budgets, selecting channels using activations on reference solutions preserved substantially more passing programs than selecting by weight norms alone. Across the 542 tasks, the advantage was 204 passing solutions at 4.20~GiB and 218 at 3.92~GiB. These data do not establish whether stronger pruning increases that advantage. At 4.20~GiB, including prompt positions produced one additional passing solution, centering activations with WIFV yielded no confirmed shift relative to \textit{compute}, and calibrating on a mixed non-MBPP corpus (\textit{mixed}) matched \textit{compute}. The decomposition in Table~\ref{tab:gptq} shows that vocabulary pruning delivers most of the memory reduction without pass@1 loss, whereas FFN pruning accounts for the quality drop and longer outputs.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

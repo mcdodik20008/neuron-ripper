@@ -232,36 +232,66 @@ def _wifv_overlap():
     return {"common_removed_channels": int(_overlap(compute, wifv)), "removed_per_mask": int(compute.size)}
 
 
-def publish_wifv(work):
-    """Rebuild the public WIFV report and per-task verdicts from a finished local run."""
+def _mixed_overlaps():
+    from .channels import published_mask
+
+    mixed = published_mask("mixed")
+    rules = ("compute", "full", "wifv", "norm", "random0", "random1", "random2")
+    return {
+        "removed_per_mask": int(mixed.size),
+        "common_removed_channels": {rule: int(_overlap(mixed, published_mask(rule))) for rule in rules},
+    }
+
+
+def mixed_comparison(mixed_verdicts):
+    """Compare mixed-domain calibration against compute, full, wifv, and norm."""
+    earlier = read_verdicts(REFERENCE / "control-verdicts.csv", ARCHIVE_LABELS)
+    wifv = read_verdicts(REFERENCE / "wifv/verdicts.csv", ("channel_wifv",))["channel_wifv"]
+    norm = read_verdicts(REFERENCE / "weight-norm/verdicts.csv", ("channel_norm",))["channel_norm"]
+    models = {
+        "mixed": mixed_verdicts,
+        "compute": earlier["channel_compute"],
+        "full": earlier["channel_full"],
+        "wifv": wifv,
+        "norm": norm,
+    }
+    return summarize(models, comparisons=[("mixed", other) for other in ("compute", "full", "wifv", "norm")])
+
+
+def _publish_single_control(work, *, out_dir, label, comparison_key, overlap_key, overlap_fn, verify_fn):
+    """Rebuild a single-variant public report and per-task verdicts from a finished local run."""
     from . import benchmark as bench
     from neuron_ripper.experiments.code_benchmarks.cruxeval import jsonl_rows, write_atomic
 
-    out = REFERENCE / "wifv"
     code = Path(work) / "code"
-    label = "channel_wifv"
     scored = bench.read(code / f"comparison-{label}.json")
     runtime = bench.read(code / f"{label}.runtime.json")
     checkpoint = Path(work) / "int4" / label
     receipt = bench.quantization_receipt(checkpoint, label)
-    plan = bench.read(out / "protocol.json")
+    plan = bench.read(out_dir / "protocol.json")
+    expected_bytes = plan.get("known_before_wifv", plan.get("known_before_mixed", {}))
+    weight_bytes = expected_bytes.get("compute_weight_bytes", expected_bytes.get("weight_bytes"))
+    expected_cal = (
+        plan.get("calibration_samples", 128),
+        plan.get("calibration_tokens", 128 * 2048),
+    )
     if (runtime["quantization"] != receipt or runtime["checkpoint_sha256"] != receipt["checkpoint_sha256"]
-            or receipt["weight_bytes"] != plan["known_before_wifv"]["compute_weight_bytes"]
+            or (weight_bytes is not None and receipt["weight_bytes"] != weight_bytes)
             or receipt["calibration_jsonl_sha256"] != plan["calibration_input_jsonl_sha256"]
-            or (receipt["calibration_samples"], receipt["calibration_tokens"]) != (128, 128 * 2048)
+            or (receipt["calibration_samples"], receipt["calibration_tokens"]) != expected_cal
             or bench.digest(checkpoint / "tokenizer.json") != plan["model"]["tokenizer_sha256"]):
-        raise ValueError("WIFV: checkpoint, tokenizer or calibration differs from the protocol")
+        raise ValueError(f"{label}: checkpoint, tokenizer or calibration differs from the protocol")
 
     protocols = bench.verified_prompts(code)
     bench.verify_workers()
     checked = bench.collect_results(code, {label: runtime}, protocols)
     if any(scored[key] != value for key, value in checked.items()):
-        raise ValueError("WIFV: local scores, response hashes or generation logs differ from the scoring report")
+        raise ValueError(f"{label}: local scores, response hashes or generation logs differ from the scoring report")
 
     specs = bench.read(REFERENCE / "code-benchmarks/report.json")["benchmarks"]
     if (scored["evalplus_image_id"] != specs[HE]["protocol"]["docker_image_id"]
             or scored["python_image"] != specs[CRUX]["protocol"]["docker_image"]):
-        raise ValueError("WIFV: scoring images differ from the archived evaluators")
+        raise ValueError(f"{label}: scoring images differ from the archived evaluators")
     stream = io.StringIO(newline="")
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(("benchmark", "task_id", label))
@@ -281,23 +311,75 @@ def publish_wifv(work):
         if (any(metadata[key] != value for key, value in evaluator.items())
                 or any(done[key] != value for key, value in expected.items())
                 or done["generation_sha256"] != series["generation_sha256"]):
-            raise ValueError(f"WIFV/{suite}: evaluator, generation settings or checkpoint changed")
+            raise ValueError(f"{label}/{suite}: evaluator, generation settings or checkpoint changed")
         expected.pop("rows")
         if bench.read(marker.with_suffix(".protocol.json")) != expected:
-            raise ValueError(f"WIFV/{suite}: incompatible decoding protocol")
+            raise ValueError(f"{label}/{suite}: incompatible decoding protocol")
         rows = jsonl_rows(scores.read_bytes())
         writer.writerows((suite, row["task_id"], int(row["passed"])) for row in rows)
         series.update(worker_sha256=spec["worker_sha256"], scoring_metadata_sha256=bench.digest(meta),
                       generation_marker_sha256=bench.digest(marker),
                       ordered_verdicts_sha256=hashlib.sha256(bytes(row["passed"] for row in rows)).hexdigest())
 
-    report = {"protocol_sha256": bench.digest(out / "protocol.json"), "runtime": checked["runtime"],
+    report = {"protocol_sha256": bench.digest(out_dir / "protocol.json"), "runtime": checked["runtime"],
               "generation": checked["generation"], "series": checked["series"],
               "evalplus_image_id": scored["evalplus_image_id"], "python_image": scored["python_image"],
-              "mask_overlap_with_historical_compute": _wifv_overlap(), "results": checked["wifv_comparison"]}
-    write_atomic(out / "verdicts.csv", stream.getvalue().encode("utf-8"))
-    bench.write(out / "report.json", report)
-    verify_wifv()
+              "results": checked[comparison_key]}
+    if overlap_key is not None and overlap_fn is not None:
+        report[overlap_key] = overlap_fn()
+    write_atomic(out_dir / "verdicts.csv", stream.getvalue().encode("utf-8"))
+    bench.write(out_dir / "report.json", report)
+    verify_fn()
+
+
+def publish_wifv(work):
+    """Rebuild the public WIFV report and per-task verdicts from a finished local run."""
+    _publish_single_control(
+        work,
+        out_dir=REFERENCE / "wifv",
+        label="channel_wifv",
+        comparison_key="wifv_comparison",
+        overlap_key="mask_overlap_with_historical_compute",
+        overlap_fn=_wifv_overlap,
+        verify_fn=verify_wifv,
+    )
+
+
+def publish_mixed(work):
+    """Rebuild the public mixed-domain calibration report and verdicts from a finished local run."""
+    _publish_single_control(
+        work,
+        out_dir=REFERENCE / "mixed-cal",
+        label="channel_mixed",
+        comparison_key="mixed_comparison",
+        overlap_key="mask_overlaps",
+        overlap_fn=_mixed_overlaps,
+        verify_fn=verify_mixed,
+    )
+
+
+def vocab_comparison(vocab_verdicts):
+    """Compare vocab-only pruning against matched_base and matched_compute."""
+    earlier = read_verdicts(REFERENCE / "control-verdicts.csv", ARCHIVE_LABELS)
+    models = {
+        "vocab": vocab_verdicts,
+        "base": earlier["matched_base"],
+        "compute": earlier["matched_compute"],
+    }
+    return summarize(models, comparisons=[("vocab", "base"), ("compute", "vocab"), ("compute", "base")])
+
+
+def publish_vocab(work):
+    """Rebuild the public vocab-only report and verdicts from a finished local run."""
+    _publish_single_control(
+        work,
+        out_dir=REFERENCE / "vocab-only",
+        label="matched_vocab",
+        comparison_key="vocab_comparison",
+        overlap_key=None,
+        overlap_fn=None,
+        verify_fn=verify_vocab,
+    )
 
 
 def verify_wifv():
@@ -330,6 +412,58 @@ def verify_wifv():
     print("WIFV verified: 1502 paired verdicts, mask overlap and all stratified intervals")
 
 
+def verify_mixed():
+    directory = REFERENCE / "mixed-cal"
+    protocol_sha256 = hashlib.sha256((directory / "protocol.json").read_bytes()).hexdigest()
+    mask = json.loads((directory / "mask.json").read_bytes())
+    overlaps = _mixed_overlaps()
+    if (mask["protocol_sha256"] != protocol_sha256
+            or mask["overlap"]["total_removed"] != overlaps["removed_per_mask"]
+            or mask["overlap"]["common_removed_channels"] != overlaps["common_removed_channels"]):
+        raise ValueError("Mixed-cal: mask differs from the published protocol or intersections")
+    report_path, verdict_path = directory / "report.json", directory / "verdicts.csv"
+    if report_path.exists() != verdict_path.exists():
+        raise ValueError("Mixed-cal: results require both report.json and verdicts.csv")
+    if not report_path.exists():
+        print("Mixed-domain calibration protocol and mask verified; no task scores published")
+        return
+    report = json.loads(report_path.read_bytes())
+    if protocol_sha256 != report["protocol_sha256"]:
+        raise ValueError("Mixed-cal: published comparison protocol changed")
+    if overlaps != report["mask_overlaps"]:
+        raise ValueError("Mixed-cal: published mask intersections differ")
+    label = "channel_mixed"
+    verdicts = read_verdicts(verdict_path, (label,))[label]
+    for suite, rows in verdicts.items():
+        if hashlib.sha256(bytes(rows.values())).hexdigest() != report["series"][label][suite]["ordered_verdicts_sha256"]:
+            raise ValueError(f"Mixed-cal/{suite}: released verdicts differ from the scoring output")
+    if mixed_comparison(verdicts) != report["results"]:
+        raise ValueError("Mixed-cal: published counts, discordant pairs or intervals differ")
+    print("Mixed-cal verified: 1502 paired verdicts, mask overlaps and all stratified intervals")
+
+
+def verify_vocab():
+    directory = REFERENCE / "vocab-only"
+    protocol_sha256 = hashlib.sha256((directory / "protocol.json").read_bytes()).hexdigest()
+    report_path, verdict_path = directory / "report.json", directory / "verdicts.csv"
+    if report_path.exists() != verdict_path.exists():
+        raise ValueError("Vocab-only: results require both report.json and verdicts.csv")
+    if not report_path.exists():
+        print("Vocab-only protocol verified; no task scores published")
+        return
+    report = json.loads(report_path.read_bytes())
+    if protocol_sha256 != report["protocol_sha256"]:
+        raise ValueError("Vocab-only: published comparison protocol changed")
+    label = "matched_vocab"
+    verdicts = read_verdicts(verdict_path, (label,))[label]
+    for suite, rows in verdicts.items():
+        if hashlib.sha256(bytes(rows.values())).hexdigest() != report["series"][label][suite]["ordered_verdicts_sha256"]:
+            raise ValueError(f"Vocab-only/{suite}: released verdicts differ from the scoring output")
+    if vocab_comparison(verdicts) != report["results"]:
+        raise ValueError("Vocab-only: published counts, discordant pairs or intervals differ")
+    print("Vocab-only verified: 1502 paired verdicts and all stratified intervals")
+
+
 def verify_published():
     """Audit the released per-task metrics against the archived IDs and paired reports."""
     verdicts = read_verdicts(REFERENCE / "control-verdicts.csv", ARCHIVE_LABELS)
@@ -355,6 +489,8 @@ def verify_published():
     verify_pruning_budget()
     verify_calibration_impact()
     verify_wifv()
+    verify_mixed()
+    verify_vocab()
 
 
 def verify_reference_tables(compact):

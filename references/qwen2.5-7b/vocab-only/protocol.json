@@ -1,0 +1,57 @@
+{
+  "question": "With matched GPTQ-INT4 WikiText-2 calibration, how much of the size reduction and pass@1 change between original 7B and pruned 7B (1,920 FFN channels removed/layer) comes from vocabulary pruning alone (0 FFN channels removed) versus FFN channel pruning?",
+  "variant": "matched_vocab",
+  "comparison": "Compare matched_vocab (vocab pruning only, 0 FFN channels removed) against matched_base and matched_compute from references/qwen2.5-7b/control-verdicts.csv.",
+  "model": {
+    "source": "Qwen/Qwen2.5-7B@d149729398750b98c0af14eb82c78cfe92750796",
+    "parent_checkpoint_sha256": "b23081376bca1ce3aa66b745ad903bd085ed12a687f3491eda312bf02df1c791",
+    "tokenizer_sha256": "3ca1227859cf284134c0899dc538ae769e82517c930ad116d2037e457844136c",
+    "vocabulary": "98916 retained tokens; 98944 padded rows",
+    "layers": 28,
+    "initial_ffn_width": 18944,
+    "removed_per_layer": 0,
+    "remaining_ffn_width": 18944,
+    "compact_parameters": 7234852352
+  },
+  "pruning": {
+    "rule": "vocab",
+    "removed_per_layer": 0,
+    "removed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "quantization": "Identical matched-gptq recipe for compact vocabulary: 128 fixed WikiText-2 train passages tokenized with the compact tokenizer (262,145 tokens); symmetric GPTQ-INT4, group 128, damp_percent 0.1, desc_act false, batch 1, same 196 projections.",
+  "calibration_input_jsonl_sha256": "eac2c6b8811471a0b364f8f2bb231a4b19dfc0a2b14b4c3145d431158d10907c",
+  "calibration_samples": 128,
+  "calibration_tokens": 262145,
+  "benchmark": "Use the same 1502 ordered prompt payloads, per-suite decoding limits, batch schedules, pinned scoring workers and greedy single attempt as matched_compute.",
+  "primary": {
+    "group": "program_generation_542",
+    "suites": {
+      "humaneval_plus": 164,
+      "mbpp_plus": 378
+    },
+    "contrasts": [
+      "vocab_minus_base",
+      "compute_minus_vocab",
+      "compute_minus_base"
+    ]
+  },
+  "secondary": {
+    "groups": [
+      "common_1342",
+      "all_1502",
+      "humaneval_plus",
+      "mbpp_plus",
+      "cruxeval_o",
+      "humaneval_xl_en",
+      "humaneval_xl_ru",
+      "xl_bilingual_160"
+    ]
+  },
+  "confidence_interval": {
+    "method": "Paired, stratified percentile bootstrap of per-task differences at fixed suite sizes. Resample the two XL translations of a task jointly when both are included.",
+    "replicates": 100000,
+    "rng": "NumPy PCG64",
+    "seed": 20261205,
+    "quantile_method": "linear"
+  }
+}

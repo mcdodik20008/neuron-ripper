@@ -1,0 +1,68 @@
+{
+  "name": "mixed-domain-128x80",
+  "seed": 20261208,
+  "total_samples": 128,
+  "tokens_per_sample": 80,
+  "total_tokens": 10240,
+  "samples_sha256": "532cdfa1e42b9f05121c27fde4ec13330b2ed76f544bad752774a485fee82e9f",
+  "compact_tokenizer_sha256": "3ca1227859cf284134c0899dc538ae769e82517c930ad116d2037e457844136c",
+  "domains": {
+    "en_text": {
+      "samples": 32,
+      "tokens": 2560
+    },
+    "ru_text": {
+      "samples": 32,
+      "tokens": 2560
+    },
+    "kotlin": {
+      "samples": 32,
+      "tokens": 2560
+    },
+    "python": {
+      "samples": 32,
+      "tokens": 2560
+    }
+  },
+  "sources": {
+    "en_text": {
+      "file": "data/wiki_cal.json",
+      "sha256": "7f36c9a390842b5cf77d434a86730813351e5e30caadf418028a326b561fc0b8",
+      "key": "en"
+    },
+    "ru_text": {
+      "file": "data/wiki_cal.json",
+      "sha256": "7f36c9a390842b5cf77d434a86730813351e5e30caadf418028a326b561fc0b8",
+      "key": "ru"
+    },
+    "kotlin": {
+      "repo": "JetBrains/KExercises",
+      "revision": "2e0d8e98d483491e206f0a376d23bd8687452737",
+      "file": "data/train-00000-of-00001.parquet",
+      "sha256": "fb63b2f20cd60666f5b991e00cd0e79c8543acd4ac2522ee18017c880d9f1540"
+    },
+    "python": {
+      "repo": "Nan-Do/code-search-net-python",
+      "revision": "39db91866dd0f251f3b0c7f42c0f85634101df6e",
+      "file": "data/train-00000-of-00004-ee77a7de79eb2ab2.parquet",
+      "sha256": "089a9cde49cd4e5322d2bddef77ac448595cb399e6dea07c8f6feb65044f9376"
+    }
+  },
+  "contamination_audit": {
+    "checked_against_suites": [
+      "cruxeval_o",
+      "cruxeval_official",
+      "humaneval_plus",
+      "humaneval_xl_en",
+      "humaneval_xl_en_tasks",
+      "humaneval_xl_ru",
+      "humaneval_xl_ru_tasks",
+      "mbpp_plus"
+    ],
+    "checked_against_mbpp_train": true,
+    "reference_entries": 2590,
+    "exact_substring_matches": 0,
+    "long_line_matches_ge50_chars": 0,
+    "ten_line_shingle_matches": 0
+  }
+}

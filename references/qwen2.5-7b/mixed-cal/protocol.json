@@ -1,0 +1,75 @@
+{
+  "question": "At identical FFN width (1,920 removals/layer) and INT4 size (4.20 GiB), does calibrating the second-moment RMS channel score on a balanced 4-domain non-MBPP corpus (English prose, Russian prose, Kotlin, Python; 128 x 80 = 10,240 tokens) change Python program-generation pass@1 relative to MBPP solution-token calibration (compute), and how does it compare with full, wifv, and norm?",
+  "variant": "channel_mixed",
+  "comparison": "Reuse the historical channel_compute, channel_full, channel_norm, and channel_wifv outputs. The new profile and mask are produced after committing this protocol.",
+  "model": {
+    "source": "Qwen/Qwen2.5-7B@d149729398750b98c0af14eb82c78cfe92750796",
+    "parent_checkpoint_sha256": "b23081376bca1ce3aa66b745ad903bd085ed12a687f3491eda312bf02df1c791",
+    "tokenizer_sha256": "3ca1227859cf284134c0899dc538ae769e82517c930ad116d2037e457844136c",
+    "vocabulary": "98916 retained tokens; 98944 padded rows",
+    "layers": 28,
+    "initial_ffn_width": 18944,
+    "removed_per_layer": 1920,
+    "remaining_ffn_width": 17024,
+    "compact_parameters": 6656824832
+  },
+  "pruning": {
+    "profile": "Original BF16 FFN activations entering down_proj on the local RTX 3070 over 128 non-MBPP sequences of 80 compact-tokenizer tokens each (32 en_text, 32 ru_text, 32 kotlin, 32 python).",
+    "samples_sha256": "532cdfa1e42b9f05121c27fde4ec13330b2ed76f544bad752774a485fee82e9f",
+    "total_positions": 10240,
+    "domains": {
+      "en_text": 2560,
+      "ru_text": 2560,
+      "kotlin": 2560,
+      "python": 2560
+    },
+    "score": "For each original channel j independently in each layer: ||W_down[:,j]||_2 * sqrt(mean_t(a[t,j]^2)) over all 10,240 positions, accumulating squared activations in FP64 and column L2 norm in FP32. Rank ascending, breaking ties by ascending original channel ID.",
+    "audit": "Verify samples.jsonl SHA-256, exact 128 x 80 = 10,240 token counts, finiteness of scores, uniqueness of 1,920 removed IDs per layer, and overlaps with compute, full, wifv, norm, and random0..2."
+  },
+  "quantization": "Identical channel-selection calibration and worker recipe: 128 continuous windows of 2048 compact-tokenizer WikiText-2 train tokens; symmetric GPTQ-INT4, group 128, damp_percent 0.1, desc_act false, batch 1, same 196 projections and no change to the compact tokenizer.",
+  "calibration_input_jsonl_sha256": "7422fac8d9bf43f8ac7a7b7eec83eef74b73d80b46b935ef5ba5e22ce3e04d1d",
+  "benchmark": "Use the same 1502 ordered prompt payloads, per-suite decoding limits, batch schedules, pinned scoring workers and greedy single attempt as the archived compute run.",
+  "primary": {
+    "group": "program_generation_542",
+    "suites": {
+      "humaneval_plus": 164,
+      "mbpp_plus": 378
+    },
+    "contrast": "mixed_minus_compute",
+    "interpretation": "Two-sided 95% interval wholly above zero favors mixed and wholly below zero favors compute. An interval including zero leaves the direction unresolved."
+  },
+  "secondary": {
+    "groups": [
+      "common_1342",
+      "all_1502",
+      "humaneval_plus",
+      "mbpp_plus",
+      "cruxeval_o",
+      "humaneval_xl_en",
+      "humaneval_xl_ru",
+      "xl_bilingual_160"
+    ],
+    "contrasts": [
+      "mixed_minus_compute",
+      "mixed_minus_full",
+      "mixed_minus_wifv",
+      "mixed_minus_norm"
+    ],
+    "interpretation": "Report paired contrasts by group and suite. Secondary intervals are exploratory and unadjusted for multiplicity."
+  },
+  "confidence_interval": {
+    "method": "Paired, stratified percentile bootstrap of per-task differences at fixed suite sizes. Resample the two XL translations of a task jointly when both are included.",
+    "replicates": 100000,
+    "rng": "NumPy PCG64",
+    "seed": 20261205,
+    "quantile_method": "linear"
+  },
+  "known_before_mixed": {
+    "compute_passed": {
+      "program_generation_542": 261,
+      "common_1342": 582,
+      "all_1502": 640
+    },
+    "weight_bytes": 4513334520
+  }
+}

@@ -15,13 +15,13 @@ from filelock import FileLock
 
 from neuron_ripper.experiments.code_benchmarks import cruxeval, evalplus, humaneval_xl
 from neuron_ripper.storage import PROJECT_ROOT
-from .channels import BUDGET_REMOVE, REMOVE, RULES, WIDTH, mask_digest
+from .channels import BUDGET_REMOVE, REMOVE, RULES, VOCAB_REMOVE, WIDTH, mask_digest
 
 REFERENCES = PROJECT_ROOT / "references/qwen2.5-7b"
 CHANNEL = tuple("channel_" + v for v in RULES)
 MATCHED = ("matched_compute", "matched_base")
 BUDGET = ("budget_compute", "budget_norm")
-LABELS = (*CHANNEL, *MATCHED, "channel_norm", *BUDGET, "channel_wifv")
+LABELS = (*CHANNEL, *MATCHED, "channel_norm", *BUDGET, "channel_wifv", "channel_mixed", "matched_vocab")
 
 
 def read(path):
@@ -85,8 +85,9 @@ def quantization_receipt(checkpoint, label):
     matched = read(REFERENCES / "matched-gptq/report.json")
     channel = read(REFERENCES / "channel-selection/report.json")
     receipt = read(checkpoint / "provenance/receipt.json")
-    if label in MATCHED:
-        calibration = matched["calibration"]["variants"][variant]["input_ids_jsonl_sha256"]
+    if label in MATCHED or label == "matched_vocab":
+        cal_variant = "compute" if label == "matched_vocab" else variant
+        calibration = matched["calibration"]["variants"][cal_variant]["input_ids_jsonl_sha256"]
     else:
         calibration = channel["variants"]["compute"]["calibration_input_jsonl_sha256"]
     if variant == "base":
@@ -94,7 +95,7 @@ def quantization_receipt(checkpoint, label):
             raise ValueError(f"{label}: expected the published original BF16 model")
         shape = (152064, 18944)
     else:
-        removed = BUDGET_REMOVE if label in BUDGET else REMOVE
+        removed = VOCAB_REMOVE if variant == "vocab" else (BUDGET_REMOVE if label in BUDGET else REMOVE)
         pruning = receipt["pruning"]
         if (pruning["rule"], pruning.get("removed_per_layer", REMOVE), pruning["removed_sha256"]) != (
                 variant, removed, mask_digest(variant, removed)):
@@ -297,7 +298,7 @@ def score_series(work, labels):
 
 
 def collect_results(work, runtimes, protocols):
-    from .results import pruning_budget_comparison, summarize, weight_norm_comparison, wifv_comparison
+    from .results import mixed_comparison, pruning_budget_comparison, summarize, vocab_comparison, weight_norm_comparison, wifv_comparison
 
     verdicts, series, timing = {}, {}, {}
     for label in runtimes:
@@ -334,6 +335,10 @@ def collect_results(work, runtimes, protocols):
         report["weight_norm_comparison"] = weight_norm_comparison(verdicts["channel_norm"])
     if "channel_wifv" in verdicts:
         report["wifv_comparison"] = wifv_comparison(verdicts["channel_wifv"])
+    if "channel_mixed" in verdicts:
+        report["mixed_comparison"] = mixed_comparison(verdicts["channel_mixed"])
+    if "matched_vocab" in verdicts:
+        report["vocab_comparison"] = vocab_comparison(verdicts["matched_vocab"])
     if all(label in verdicts for label in BUDGET):
         report["pruning_budget_comparison"] = pruning_budget_comparison(*(verdicts[label] for label in BUDGET))
     return report

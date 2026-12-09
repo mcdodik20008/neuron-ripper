@@ -8,18 +8,33 @@ from pathlib import Path
 
 from filelock import FileLock
 
-from .channels import BUDGET_REMOVE, CHANNELS, REFS, REMOVE, ROOT, RULES, profile, published_mask, weight_norm_mask
+from .channels import (
+    BUDGET_REMOVE,
+    CHANNELS,
+    REFS,
+    REMOVE,
+    ROOT,
+    RULES,
+    VOCAB_REMOVE,
+    profile,
+    profile_mixed,
+    published_mask,
+    weight_norm_mask,
+)
 from .inputs import bf16_directory, calibration, compact_parameter_count, export, source_model, write_vocab
 
 PACKAGE = "neuron_ripper.experiments.paper_controls"
 IMAGE = "neuron-ripper-gptq:2.2.0"
 GROUPS = {"channels": tuple("channel_" + rule for rule in RULES),
           "matched": ("matched_base", "matched_compute"), "norm": ("channel_norm",),
-          "budget": ("budget_compute", "budget_norm"), "wifv": ("channel_wifv",)}
+          "budget": ("budget_compute", "budget_norm"), "wifv": ("channel_wifv",), "mixed": ("channel_mixed",),
+          "vocab": ("matched_vocab",)}
 
 
 def pruning_rule(label):
     group, rule = label.split("_", 1)
+    if rule == "vocab":
+        return rule, VOCAB_REMOVE
     return rule, BUDGET_REMOVE if group == "budget" else REMOVE
 
 
@@ -50,7 +65,8 @@ def docker_job(module, arguments, output, weights):
 def calibration_hash(label):
     if label.startswith("matched_"):
         manifest = json.loads((REFS / "matched-gptq/report.json").read_bytes())["calibration"]
-        return manifest["variants"][label.removeprefix("matched_")]["input_ids_jsonl_sha256"]
+        variant = "compute" if label == "matched_vocab" else label.removeprefix("matched_")
+        return manifest["variants"][variant]["input_ids_jsonl_sha256"]
     return json.loads((CHANNELS / "report.json").read_bytes())["variants"]["compute"]["calibration_input_jsonl_sha256"]
 
 
@@ -83,11 +99,19 @@ def execute(args):
     out = args.output.resolve()
     code = out / "code"
     if args.action == "publish":
-        if labels != GROUPS["wifv"]:
-            raise ValueError("publish requires --control wifv or --variant channel_wifv")
-        from .results import publish_wifv
-        publish_wifv(out)
-        return
+        if labels == GROUPS["wifv"]:
+            from .results import publish_wifv
+            publish_wifv(out)
+            return
+        if labels == GROUPS["mixed"]:
+            from .results import publish_mixed
+            publish_mixed(out)
+            return
+        if labels == GROUPS["vocab"]:
+            from .results import publish_vocab
+            publish_vocab(out)
+            return
+        raise ValueError("publish requires --control wifv, --control mixed, or --control vocab")
     if args.action == "verify":
         from .results import verify_published
         for rule, count in {pruning_rule(label) for label in labels}:
@@ -120,7 +144,10 @@ def execute(args):
             if len(labels) == 1:
                 return
         write_vocab(source, out / "tokenizer", count)
-        profile(source, out / "tokenizer", out, count, wifv=labels == GROUPS["wifv"])
+        if labels == GROUPS["mixed"]:
+            profile_mixed(source, out / "tokenizer", out, count)
+        else:
+            profile(source, out / "tokenizer", out, count, wifv=labels == GROUPS["wifv"])
         return
     for label in labels:
         rule, count = pruning_rule(label)
@@ -129,6 +156,8 @@ def execute(args):
             export(source, out, rule, count)
         if args.action in ("quantize", "run"):
             inputs = label if label.startswith("matched_") else "channel"
+            if label == "matched_vocab" and not (out / "calibration" / "matched_vocab.jsonl").is_file():
+                inputs = "matched_compute"
             if hashlib.sha256((out / "calibration" / (inputs + ".jsonl")).read_bytes()).hexdigest() != calibration_hash(label):
                 raise ValueError(f"{label}: calibration inputs changed after preparation")
             (out / "int4").mkdir(exist_ok=True)
